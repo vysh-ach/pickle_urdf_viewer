@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pickle URDF Viewer</title>
+<meta name="description" content="Static three.js URDF viewer for the pfc_exp3b robot: GLB visuals, merged collision meshes, joint sliders, TF frames and sensor markers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+:root{
+  --bg:#eef1f5; --panel:#ffffff; --fg:#16202b; --muted:#5b6878; --line:#d8dee6; --hover:#e9eef5;
+  --accent:#2457c5; --accent-bg:#e2eafb; --warn:#a4570a; --view:#dfe4ea; --grid:#b9c2cd;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1218; --panel:#141b24; --fg:#e3e8ef; --muted:#93a1b3; --line:#27313e; --hover:#1c2531;
+  --accent:#7ea6ff; --accent-bg:#1b2944; --warn:#f0a64a; --view:#1a222c; --grid:#3a4654; color-scheme:dark}}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45}
+.app{height:100%;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-family:var(--f-display);font-size:1.2rem;font-weight:600;margin:0}
+h1 small{font-family:var(--f-mono);font-weight:400;font-size:.75rem;color:var(--muted);margin-left:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,.filebtn{font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg);cursor:pointer}
+button:hover,.filebtn:hover{background:var(--hover)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button[aria-pressed="true"]{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.filebtn input{display:none}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;min-height:0;padding:12px 16px 24px;display:flex;flex-direction:column;gap:18px}
+section h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:.82rem;margin:0}
+.stats dt{color:var(--muted)} .stats dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.joint{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.joint .n{font-family:var(--f-mono);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.joint .v{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);text-align:right;min-width:56px}
+.joint input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.tag{font-family:var(--f-mono);font-size:.66rem;padding:0 5px;border-radius:3px;background:var(--accent-bg);color:var(--accent);margin-left:6px}
+.links{display:flex;flex-direction:column;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.link{display:flex;align-items:center;gap:8px;padding:4px 8px;font-family:var(--f-mono);font-size:.76rem;cursor:pointer;border-bottom:1px solid var(--line)}
+.link:last-child{border-bottom:0} .link:hover{background:var(--hover)} .link input{accent-color:var(--accent)}
+.link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.toggles{display:flex;flex-wrap:wrap;gap:6px}
+.tfopts{display:grid;gap:6px;margin-top:10px;font-size:.8rem}
+.tfopts label{display:flex;align-items:center;gap:8px} .tfopts input[type=range]{flex:1;accent-color:var(--accent)}
+.tftip{position:absolute;pointer-events:none;font-family:var(--f-mono);font-size:.72rem;line-height:1.4;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:4px 8px;white-space:pre;transform:translate(12px,12px);z-index:2}
+.sensortag{position:absolute;pointer-events:none;font-family:var(--f-mono);font-size:.72rem;font-weight:600;color:#fff;background:#c4128a;border-radius:3px;padding:1px 6px;transform:translate(-50%,-150%);white-space:nowrap;z-index:1}
+.note{font-size:.8rem;color:var(--muted);margin:0}
+main{position:relative;min-height:0;background:var(--view)}
+canvas{display:block;width:100%;height:100%}
+.status{position:absolute;left:12px;bottom:12px;font-family:var(--f-mono);font-size:.76rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--muted);max-width:calc(100% - 24px)}
+.drop{position:absolute;inset:12px;border:2px dashed var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent-bg) 80%,transparent);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:1.2rem;color:var(--accent);pointer-events:none}
+[hidden]{display:none!important}
+@media (max-width:820px){.app{grid-template-columns:1fr;grid-template-rows:auto 58vh auto} main{grid-row:2} aside{grid-row:3;border-right:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+  <header>
+    <h1>Pickle URDF Viewer<small id="robotname">loading</small></h1>
+    <div class="btns">
+      <label class="filebtn" title="Pick a .zip, or a .urdf together with its mesh files">Open URDF or .zip<input type="file" id="fileinput" multiple accept=".zip,.urdf,.xml,.obj,.mtl,.stl,.dae,.glb,.gltf,.bin,.png,.jpg"></label>
+      <label class="filebtn" title="Pick the folder that holds the .urdf and meshes/">Open folder<input type="file" id="dirinput" webkitdirectory multiple></label>
+      <button id="load-default" aria-pressed="false">pfc_exp3b</button>
+    </div>
+  </header>
+  <aside>
+    <section>
+      <h2>Model</h2>
+      <dl class="stats" id="stats"></dl>
+      <p class="note" id="srcnote"></p>
+    </section>
+    <section>
+      <h2><span>Joints</span><span id="jcount"></span></h2>
+      <div class="btns" style="margin-bottom:6px">
+        <button id="demo" aria-pressed="false">Demo motion</button>
+        <button id="zero">Zero all</button>
+        <button id="cadpose" hidden>CAD pose</button>
+      </div>
+      <div id="joints"></div>
+      <p class="note" id="fixednote"></p>
+    </section>
+    <section>
+      <h2><span>Links</span><span id="lcount"></span></h2>
+      <div class="links" id="links"></div>
+    </section>
+    <section>
+      <h2>Display</h2>
+      <div class="toggles">
+        <button id="t-visual" aria-pressed="true">Visual</button>
+        <button id="t-collision" aria-pressed="false">Collision</button>
+        <button id="t-axes" aria-pressed="false">Joint axes</button>
+        <button id="t-tf" aria-pressed="false" title="RGB = XYZ triad at every link frame">TF frames</button>
+        <button id="t-geomtf" aria-pressed="false" title="Triad at every visual and collision origin">Geom frames</button>
+        <button id="t-sensors" aria-pressed="false" title="Markers from model/sensors.json">Sensors</button>
+        <button id="t-wire" aria-pressed="false">Wireframe</button>
+        <button id="t-grid" aria-pressed="true">Grid</button>
+        <button id="t-fit">Fit view</button>
+      </div>
+      <div class="tfopts" id="tfopts" hidden>
+        <label>Frame size <input type="range" id="tf-size" min="0.2" max="4" step="0.05" value="1"></label>
+        <label><input type="checkbox" id="tf-xray" checked> Draw through meshes</label>
+        <label><input type="checkbox" id="tf-lines" checked> Parent links</label>
+        <p class="note">Hover a triad for its name and pose. X red, Y green, Z blue.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Load your own</h2>
+      <p class="note">Drop a URDF folder or .zip anywhere on the page. Meshes can be GLB, glTF, OBJ (with MTL), STL or DAE. Everything stays in your browser. Add <span style="font-family:var(--f-mono)">?collision=0</span> to the page address to skip collision meshes entirely.</p>
+    </section>
+  </aside>
+  <main id="view">
+    <div class="status" id="status">Starting viewer</div>
+    <div class="tftip" id="tftip" hidden></div>
+    <div id="sensortags"></div>
+    <div class="drop" id="drop" hidden>Drop the URDF folder or .zip</div>
+  </main>
+</div>
+
+<script>
+window.__viewerStarted = false;
+(function () {
+  var show = function (m) { var s = document.getElementById("status"); if (s) { s.textContent = m; s.style.color = "var(--warn)"; } };
+  addEventListener("error", function (e) { show("Viewer error: " + (e.message || (e.target && (e.target.src || e.target.href)) || "unknown")); }, true);
+  addEventListener("unhandledrejection", function (e) { show("Viewer error: " + ((e.reason && e.reason.message) || e.reason)); });
+  setTimeout(function () { if (!window.__viewerStarted) show("The 3D libraries did not load after 10 s (check your connection to cdn.jsdelivr.net)."); }, 10000);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/":"https://cdn.jsdelivr.net/npm/three@0.160.0/",
+  "three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "urdf-loader":"https://cdn.jsdelivr.net/npm/urdf-loader@0.12.3/src/URDFLoader.js"
+}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
+import { MTLLoader } from "three/examples/jsm/loaders/MTLLoader.js";
+import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
+import { ColladaLoader } from "three/examples/jsm/loaders/ColladaLoader.js";
+import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import URDFLoader from "urdf-loader";
+
+window.__viewerStarted = true;
+const $ = id => document.getElementById(id);
+const status = t => { $("status").textContent = t; $("status").style.color = ""; };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MODEL_DIR = "model/", MODEL_URDF = "pfc_exp3b.urdf";
+const LOAD_COLLISION = new URLSearchParams(location.search).get("collision") !== "0";
+const absUrl = p => new URL(p, document.baseURI).href;
+
+// ---------------------------------------------------------------- scene
+const view = $("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 200);
+camera.up.set(0, 0, 1); camera.position.set(4, -4, 3);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8890a0, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(3, -4, 6); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-4, 3, 2); scene.add(fill);
+let grid;
+function themeScene() {
+  scene.background = new THREE.Color(css("--view") || "#dfe4ea");
+  if (grid) scene.remove(grid);
+  grid = new THREE.GridHelper(10, 40, new THREE.Color(css("--grid")), new THREE.Color(css("--grid")));
+  grid.rotation.x = Math.PI / 2; grid.visible = $("t-grid").getAttribute("aria-pressed") === "true"; scene.add(grid);
+}
+themeScene();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeScene);
+function resize() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(r.height, 1); camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize();
+
+// ---------------------------------------------------------------- mesh loading
+let robot = null, files = null, axesGroup = null, demo = false, t0 = 0, cadPose = null;
+const gltf = new GLTFLoader(), stl = new STLLoader(), dae = new ColladaLoader();
+const grey = () => new THREE.MeshStandardMaterial({ color: 0xb8bec8, metalness: 0.1, roughness: 0.7 });
+
+function shade(obj) {
+  obj.traverse(m => {
+    if (!m.isMesh) return;
+    if (!m.geometry.attributes.normal) m.geometry = toCreasedNormals(m.geometry, Math.PI / 6);
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    mats.forEach(x => { if (x) { x.side = THREE.DoubleSide; x.flatShading = false; } });
+  });
+  return obj;
+}
+function findFile(path) {
+  const clean = decodeURIComponent(path).replace(/^package:\/\/[^/]+\//, "").replace(/^(\.\/)+/, "").replace(/\\/g, "/");
+  if (files.has(clean)) return clean;
+  const keys = [...files.keys()];
+  const tail = keys.filter(k => k.endsWith("/" + clean) || k === clean);
+  if (tail.length) return tail.sort((a, b) => a.length - b.length)[0];
+  const base = clean.split("/").pop().toLowerCase();
+  return keys.find(k => k.split("/").pop().toLowerCase() === base) || null;
+}
+let meshCache = new Map();
+async function parseFileMesh(key) {
+  const f = files.get(key), ext = key.split(".").pop().toLowerCase();
+  if (ext === "glb" || ext === "gltf") {
+    const buf = await f.arrayBuffer(); return await new Promise((res, rej) => gltf.parse(buf, "", g => res(shade(g.scene)), rej));
+  } else if (ext === "stl") {
+    const g = stl.parse(await f.arrayBuffer()); g.computeVertexNormals(); return new THREE.Mesh(g, grey());
+  } else if (ext === "dae") {
+    return shade(dae.parse(await f.text(), "").scene);
+  } else if (ext === "obj") {
+    if (f.size > 120e6) throw new Error(`${key} is ${(f.size / 1e6).toFixed(0)} MB of OBJ text, too large for a browser tab (convert it with tools/convert_urdf.py)`);
+    const ol = new OBJLoader(); const mtlKey = findFile(key.replace(/\.obj$/i, ".mtl"));
+    if (mtlKey) { const m = new MTLLoader().parse(await files.get(mtlKey).text(), ""); m.preload(); ol.setMaterials(m); }
+    const o = ol.parse(await f.text());
+    if (!mtlKey) o.traverse(x => { if (!x.isMesh) return;
+      const vc = !!x.geometry.attributes.color; x.material = grey(); if (vc) { x.material.color.set(0xffffff); x.material.vertexColors = true; } });
+    return shade(o);
+  }
+  throw new Error("unsupported mesh type " + ext);
+}
+function cloneMesh(o) {   // shared geometry, own materials (collision styling must not recolour the visual copy)
+  const c = o.clone(true);
+  c.traverse(x => { if (x.isMesh) x.material = Array.isArray(x.material) ? x.material.map(m => m.clone()) : x.material.clone(); });
+  return c;
+}
+async function meshFromFiles(path, done) {
+  const key = findFile(path);
+  if (!key) { done(null, new Error("missing " + path)); return; }
+  if (!meshCache.has(key)) meshCache.set(key, parseFileMesh(key));
+  try { done(cloneMesh(await meshCache.get(key))); } catch (e) { done(null, e); }
+}
+function meshFromUrl(path, done) {
+  gltf.load(absUrl(path), g => done(shade(g.scene)), undefined, e => done(null, new Error("could not fetch " + path)));
+}
+
+async function loadURDF(text, fromFiles, label) {
+  if (robot) { scene.remove(robot); robot.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); robot = null; }
+  if (axesGroup) { scene.remove(axesGroup); axesGroup = null; }
+  clearTF(); clearSensors(); stopDemo();
+  const loader = new URDFLoader(new THREE.LoadingManager());
+  loader.parseCollision = fromFiles ? true : LOAD_COLLISION;
+  loader.packages = pkg => "package://" + pkg;
+  let n = 0, total = 0, parsed = false, finish;
+  const allLoaded = new Promise(res => { finish = res; });
+  const missing = [], tooBig = [];
+  loader.loadMeshCb = (path, mgr, done) => {
+    total++; status(`Loading meshes ${n}/${total}`);
+    const fin = (obj, err) => {
+      n++; status(`Loading meshes ${n}/${total}`);
+      if (err) { console.warn(err); missing.push(path); if (/too large/.test(err.message || "")) tooBig.push(err.message); }
+      done(obj || new THREE.Group());
+      if (parsed && n === total) finish();
+    };
+    if (fromFiles) meshFromFiles(path, fin); else meshFromUrl(MODEL_DIR + path, fin);
+  };
+  const r = loader.parse(text);
+  parsed = true; if (n === total) finish();
+  await allLoaded;
+  if (missing.length) {
+    const list = missing.slice(0, 5).join(", ") + (missing.length > 5 ? ", ..." : "");
+    let msg = `${missing.length} of ${total} meshes could not be loaded: ${list}.`;
+    if (fromFiles && missing.length - tooBig.length > total / 2) msg = `Most meshes were not in what you opened (${list}). Open the folder or the .zip that holds the URDF and its meshes/ folder, not the .urdf alone.`;
+    if (tooBig.length) msg += ` ${tooBig[0]}.`;
+    setTimeout(() => status(msg), 50);
+  }
+  robot = r; scene.add(robot);
+  $("robotname").textContent = label || robot.robotName || "robot";
+  applyDisplay(); buildPanels(); fit();
+  if (!missing.length) status(`${Object.keys(robot.links).length} links · ${Object.keys(robot.joints).length} joints`);
+}
+
+// ---------------------------------------------------------------- panels
+const fmt = v => (Math.abs(v) < 10 ? v.toFixed(3) : v.toFixed(1));
+function buildPanels() {
+  const joints = Object.values(robot.joints);
+  const movable = joints.filter(j => j.jointType !== "fixed");
+  const byType = {}; joints.forEach(j => byType[j.jointType] = (byType[j.jointType] || 0) + 1);
+  let tris = 0, ctris = 0;
+  robot.traverse(o => { if (o.isMesh && o.geometry) { const g = o.geometry, c = (g.index ? g.index.count : g.attributes.position.count) / 3;
+    let p = o; while (p && !p.isURDFCollider) p = p.parent; if (p) ctris += c; else tris += c; } });
+  $("stats").innerHTML = [["Links", Object.keys(robot.links).length], ["Joints", joints.length],
+    ...Object.entries(byType), ["Visual triangles", Math.round(tris).toLocaleString()], ["Collision triangles", Math.round(ctris).toLocaleString()]]
+    .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  $("jcount").textContent = `${movable.length} movable`;
+  $("fixednote").textContent = movable.length ? `${byType.fixed || 0} fixed joints are not listed.` : "Every joint is fixed.";
+  $("joints").innerHTML = movable.map(j => {
+    const lim = jointRange(j);
+    return `<div class="joint"><span class="n" title="${j.name}">${j.name}<span class="tag">${j.jointType}</span></span>
+      <span class="v" id="v-${CSS.escape(j.name)}">${fmt(j.angle || 0)}</span>
+      <input type="range" id="j-${j.name}" data-j="${j.name}" min="${lim[0]}" max="${lim[1]}" step="0.001" value="${j.angle || 0}" aria-label="${j.name}"></div>`;
+  }).join("");
+  $("joints").querySelectorAll("input").forEach(inp => inp.addEventListener("input", () => { stopDemo(); setJoint(inp.dataset.j, +inp.value); }));
+  const links = Object.keys(robot.links);
+  $("lcount").textContent = links.length;
+  $("links").innerHTML = links.map(l => `<label class="link"><input type="checkbox" checked data-l="${l}"><span title="${l}">${l}</span></label>`).join("");
+  $("links").querySelectorAll("input").forEach(c => c.addEventListener("change", () => {
+    robot.links[c.dataset.l].children.forEach(ch => { if (ch.isURDFVisual || ch.isURDFCollider) ch.userData.hiddenByUser = !c.checked; });
+    applyDisplay();
+  }));
+}
+function jointRange(j) {
+  if (j.jointType === "continuous") return [-Math.PI, Math.PI];
+  const lo = j.limit?.lower ?? -Math.PI, hi = j.limit?.upper ?? Math.PI;
+  return lo === hi ? [-Math.PI, Math.PI] : [lo, hi];
+}
+function setJoint(name, v) {
+  robot.joints[name].setJointValue(v);
+  const s = document.getElementById("v-" + CSS.escape(name)); if (s) s.textContent = fmt(v);
+  const inp = document.getElementById("j-" + name); if (inp && document.activeElement !== inp) inp.value = v;
+}
+
+// ---------------------------------------------------------------- display toggles
+const on = id => $(id).getAttribute("aria-pressed") === "true";
+function applyDisplay() {
+  if (!robot) return;
+  robot.traverse(o => {
+    if (o.isURDFVisual) o.visible = on("t-visual") && !o.userData.hiddenByUser;
+    if (o.isURDFCollider) o.visible = on("t-collision") && !o.userData.hiddenByUser;
+    if (o.isMesh) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach(m => { if (m) m.wireframe = on("t-wire"); });
+      let p = o; while (p && !p.isURDFCollider) p = p.parent;
+      if (p) mats.forEach(m => { if (m) { m.transparent = true; m.opacity = 0.35; m.color?.set?.(0xe0782a); m.vertexColors = false; m.needsUpdate = true; } });
+    }
+  });
+  if (on("t-axes")) drawAxes(); else if (axesGroup) { scene.remove(axesGroup); axesGroup = null; }
+  buildTF(); showSensors();
+  grid.visible = on("t-grid");
+}
+function drawAxes() {
+  if (axesGroup) scene.remove(axesGroup);
+  axesGroup = new THREE.Group(); scene.add(axesGroup);
+  const size = robotSize() * 0.06;
+  Object.values(robot.joints).filter(j => j.jointType !== "fixed").forEach(j => {
+    const arrow = new THREE.ArrowHelper(j.axis.clone().normalize(), new THREE.Vector3(), size * 2, 0xd81b7a, size * 0.4, size * 0.2);
+    arrow.userData.joint = j; axesGroup.add(arrow);
+  });
+}
+function updateAxes() {
+  if (!axesGroup) return;
+  axesGroup.children.forEach(a => {
+    const j = a.userData.joint; j.updateMatrixWorld();
+    a.position.setFromMatrixPosition(j.matrixWorld); a.setDirection(j.axis.clone().transformDirection(j.matrixWorld));
+  });
+}
+
+// ---------------------------------------------------------------- TF frames (instanced triads, one draw call)
+function triadGeometry() {
+  const parts = [];
+  const axes = [[new THREE.Euler(0, 0, -Math.PI / 2), 0xe53935], [new THREE.Euler(0, 0, 0), 0x43a047], [new THREE.Euler(Math.PI / 2, 0, 0), 0x1e66f5]];
+  for (const [rot, hex] of axes) {
+    const shaft = new THREE.CylinderGeometry(0.03, 0.03, 0.8, 10, 1).translate(0, 0.4, 0);
+    const head = new THREE.ConeGeometry(0.075, 0.2, 14, 1).translate(0, 0.9, 0);
+    for (const g of [shaft, head]) {
+      const ng = g.toNonIndexed(); ng.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(rot));
+      const c = new THREE.Color(hex), n = ng.attributes.position.count, col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
+      ng.setAttribute("color", new THREE.BufferAttribute(col, 3)); parts.push(ng);
+    }
+  }
+  const sphere = new THREE.SphereGeometry(0.06, 12, 8).toNonIndexed(), sn = sphere.attributes.position.count;
+  sphere.setAttribute("color", new THREE.BufferAttribute(new Float32Array(sn * 3).fill(0.85), 3)); parts.push(sphere);
+  const out = new THREE.BufferGeometry();
+  for (const name of ["position", "normal", "color"]) {
+    const total = parts.reduce((t, g) => t + g.attributes[name].array.length, 0), arr = new Float32Array(total); let o = 0;
+    for (const g of parts) { arr.set(g.attributes[name].array, o); o += g.attributes[name].array.length; }
+    out.setAttribute(name, new THREE.BufferAttribute(arr, 3));
+  }
+  return out;
+}
+const TRIAD = triadGeometry();
+let tf = null;
+function clearTF() {
+  if (!tf) return; scene.remove(tf.mesh); tf.mesh.dispose(); tf.mesh.material.dispose();
+  if (tf.lines) { scene.remove(tf.lines); tf.lines.geometry.dispose(); tf.lines.material.dispose(); }
+  tf = null; $("tftip").hidden = true;
+}
+function buildTF() {
+  clearTF();
+  $("tfopts").hidden = !(on("t-tf") || on("t-geomtf"));
+  if (!robot || $("tfopts").hidden) return;
+  const frames = [];
+  if (on("t-tf")) Object.entries(robot.links).forEach(([name, L]) => frames.push({ obj: L, name, kind: "link" }));
+  if (on("t-geomtf")) Object.entries(robot.links).forEach(([name, L]) => {
+    let iv = 0, ic = 0;
+    L.children.forEach(ch => {
+      if (ch.isURDFVisual) frames.push({ obj: ch, name: `${name} / visual ${iv++}`, kind: "visual" });
+      if (ch.isURDFCollider) frames.push({ obj: ch, name: `${name} / collision ${ic++}`, kind: "collision" });
+    });
+  });
+  const xray = $("tf-xray").checked;
+  const mat = new THREE.MeshBasicMaterial({ vertexColors: true, depthTest: !xray, depthWrite: !xray, transparent: xray, opacity: 1 });
+  const mesh = new THREE.InstancedMesh(TRIAD, mat, Math.max(frames.length, 1));
+  mesh.count = frames.length; mesh.renderOrder = xray ? 999 : 0; mesh.frustumCulled = false;
+  const tint = new THREE.Color();
+  frames.forEach((f, i) => mesh.setColorAt(i, tint.setScalar(f.kind === "link" ? 1 : f.kind === "visual" ? 0.75 : 0.55)));
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  scene.add(mesh);
+  let lines = null, pairs = [];
+  if (on("t-tf") && $("tf-lines").checked) {
+    Object.values(robot.links).forEach(L => { const j = L.parent; if (j?.isURDFJoint && j.parent?.isURDFLink) pairs.push([j.parent, L]); });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pairs.length * 6), 3));
+    const col = new Float32Array(pairs.length * 6); pairs.forEach((_, i) => col.set([1, 0.85, 0.1, 0.9, 0.2, 0.75], i * 6));
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true, depthTest: !xray, transparent: xray }));
+    lines.renderOrder = xray ? 998 : 0; lines.frustumCulled = false; scene.add(lines);
+  }
+  tf = { mesh, frames, lines, pairs, scale: robotSize() * 0.035 };
+  updateTF();
+}
+const _m = new THREE.Matrix4(), _s = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Vector3();
+function updateTF() {
+  if (!tf) return;
+  robot.updateMatrixWorld();
+  const k = tf.scale * +$("tf-size").value; _s.makeScale(k, k, k);
+  tf.frames.forEach((f, i) => {
+    const pos = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(); f.obj.matrixWorld.decompose(pos, q, sc);
+    _m.compose(pos, q, new THREE.Vector3(1, 1, 1)).multiply(_s); tf.mesh.setMatrixAt(i, _m);
+  });
+  tf.mesh.instanceMatrix.needsUpdate = true;
+  if (tf.lines) {
+    const a = tf.lines.geometry.attributes.position;
+    tf.pairs.forEach(([P, C], i) => { _p.setFromMatrixPosition(P.matrixWorld); _q.setFromMatrixPosition(C.matrixWorld); a.setXYZ(2 * i, _p.x, _p.y, _p.z); a.setXYZ(2 * i + 1, _q.x, _q.y, _q.z); });
+    a.needsUpdate = true;
+  }
+  tf.mesh.computeBoundingSphere();
+}
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+const deg = r => (r * 180 / Math.PI).toFixed(1), mm = v => v.toFixed(4);
+function poseText(m) {
+  const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(); m.decompose(p, q, s);
+  const e = new THREE.Euler().setFromQuaternion(q, "ZYX");
+  return `xyz ${mm(p.x)} ${mm(p.y)} ${mm(p.z)}\nrpy ${deg(e.x)} ${deg(e.y)} ${deg(e.z)} deg`;
+}
+let tipPending = false;
+renderer.domElement.addEventListener("pointermove", ev => {
+  if (!tf || tipPending) return; tipPending = true;
+  requestAnimationFrame(() => {
+    tipPending = false;
+    const r = renderer.domElement.getBoundingClientRect();
+    ptr.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const hit = tf ? ray.intersectObject(tf.mesh, false)[0] : null, tip = $("tftip");
+    if (!hit || hit.instanceId == null) { tip.hidden = true; return; }
+    const f = tf.frames[hit.instanceId], parent = f.kind === "link" ? f.obj.parent?.parent : f.obj.parent;
+    let txt = `${f.name}\nworld   ${poseText(f.obj.matrixWorld).replace("\n", "\n        ")}`;
+    if (parent?.isURDFLink) {
+      const rel = new THREE.Matrix4().copy(parent.matrixWorld).invert().multiply(f.obj.matrixWorld);
+      txt += `\nin ${parent.urdfName || parent.name}\n        ${poseText(rel).replace("\n", "\n        ")}`;
+    }
+    tip.textContent = txt; tip.style.left = (ev.clientX - r.left) + "px"; tip.style.top = (ev.clientY - r.top) + "px"; tip.hidden = false;
+  });
+});
+renderer.domElement.addEventListener("pointerleave", () => { $("tftip").hidden = true; });
+["tf-xray", "tf-lines"].forEach(id => $(id).addEventListener("change", buildTF));
+
+// ---------------------------------------------------------------- sensors (model/sensors.json: name, kind, parent, joint_xyz, joint_rpy)
+// Each sensor is a holder Object3D attached to its parent link (pose of a URDF fixed joint); every holder lives in
+// sensorHolders, so clearSensors() is the one place that detaches and disposes them.
+let sensorList = null, sensorShown = false, sensorEpoch = 0, sensorGeo = null, sensorMat = null;
+const sensorHolders = [];
+function clearSensors() {
+  sensorEpoch++;   // a showSensors() still waiting on its fetch sees this and builds nothing
+  sensorHolders.forEach(h => { h.removeFromParent(); h.children.forEach(c => c instanceof THREE.AxesHelper && c.dispose()); });
+  sensorHolders.length = 0;
+  sensorGeo?.dispose(); sensorMat?.dispose(); sensorGeo = sensorMat = null;
+  sensorShown = false;
+  $("sensortags").innerHTML = "";
+}
+async function showSensors() {
+  if (!robot || !on("t-sensors")) { clearSensors(); return; }
+  if (sensorShown) return;
+  const epoch = sensorEpoch;
+  if (!sensorList) {
+    let list;
+    try { const r = await fetch(MODEL_DIR + "sensors.json"); if (!r.ok) throw new Error(r.status); list = await r.json(); }
+    catch (e) { status("No sensors.json found next to the model."); $("t-sensors").setAttribute("aria-pressed", "false"); return; }
+    if (epoch !== sensorEpoch) return;   // toggled off or model switched while fetching
+    sensorList = list;
+  }
+  if (epoch !== sensorEpoch || sensorShown || !robot || !on("t-sensors")) return;
+  sensorShown = true;
+  const r = robotSize() * 0.012;
+  sensorGeo = new THREE.SphereGeometry(r, 16, 12);
+  sensorMat = new THREE.MeshBasicMaterial({ color: 0xff2fb3, depthTest: false, transparent: true, opacity: 0.9 });
+  sensorList.forEach(s => {
+    const L = robot.links[s.parent]; if (!L) return;
+    // URDF fixed joint: parent * T(xyz) * Rz(yaw) Ry(pitch) Rx(roll); three's Euler(roll, pitch, yaw, "ZYX") is that R
+    const holder = new THREE.Object3D(); holder.position.set(...s.joint_xyz);
+    holder.quaternion.setFromEuler(new THREE.Euler(...s.joint_rpy, "ZYX"));
+    holder.userData.sensor = s;
+    const m = new THREE.Mesh(sensorGeo, sensorMat); m.renderOrder = 996; holder.add(m);
+    const ax = new THREE.AxesHelper(r * 4); ax.material.depthTest = false; ax.renderOrder = 996; holder.add(ax);
+    L.add(holder); sensorHolders.push(holder);
+  });
+  $("sensortags").innerHTML = sensorHolders.map((h, i) => `<div class="sensortag" id="st-${i}">${h.userData.sensor.name}</div>`).join("");
+}
+const _sv = new THREE.Vector3();
+function updateSensorTags() {
+  if (!sensorHolders.length) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  sensorHolders.forEach((h, i) => {
+    const el = document.getElementById("st-" + i); if (!el) return;
+    h.getWorldPosition(_sv); _sv.project(camera);
+    const vis = _sv.z < 1 && Math.abs(_sv.x) < 1.1 && Math.abs(_sv.y) < 1.1;
+    el.style.display = vis ? "" : "none";
+    el.style.left = ((_sv.x + 1) / 2 * r.width) + "px"; el.style.top = ((1 - _sv.y) / 2 * r.height) + "px";
+  });
+}
+
+function robotSize() { const b = new THREE.Box3().setFromObject(robot); return b.getSize(new THREE.Vector3()).length() || 1; }
+function fit() {
+  if (!robot) return;
+  const b = new THREE.Box3().setFromObject(robot), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
+  const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.9;
+  camera.position.copy(c).add(new THREE.Vector3(1, -1.1, 0.75).normalize().multiplyScalar(d));
+  camera.near = d / 200; camera.far = d * 20; camera.updateProjectionMatrix();
+  controls.target.copy(c); controls.update();
+}
+["t-visual", "t-collision", "t-axes", "t-tf", "t-geomtf", "t-sensors", "t-wire", "t-grid"].forEach(id => $(id).addEventListener("click", () => {
+  $(id).setAttribute("aria-pressed", on(id) ? "false" : "true"); applyDisplay();
+}));
+$("t-fit").addEventListener("click", fit);
+$("zero").addEventListener("click", () => { stopDemo(); Object.values(robot?.joints || {}).forEach(j => { if (j.jointType !== "fixed") setJoint(j.name, 0); }); });
+function stopDemo() { demo = false; $("demo").setAttribute("aria-pressed", "false"); }
+$("demo").addEventListener("click", () => { demo = !demo; t0 = performance.now(); $("demo").setAttribute("aria-pressed", String(demo)); });
+
+// ---------------------------------------------------------------- user files
+async function filesFromList(list) {
+  const map = new Map();
+  for (const f of list) {
+    if (/\.zip$/i.test(f.name)) {
+      status("Unpacking " + f.name);
+      const z = await JSZip.loadAsync(f);
+      for (const [p, e] of Object.entries(z.files)) if (!e.dir) map.set(p, new File([await e.async("blob")], p.split("/").pop()));
+    } else map.set((f.webkitRelativePath || f.name).replace(/\\/g, "/"), f);
+  }
+  return map;
+}
+async function openFiles(list) {
+  try {
+    files = await filesFromList(list); meshCache = new Map();
+    const urdfs = [...files.keys()].filter(k => /\.urdf$/i.test(k) || (/\.xml$/i.test(k) && k.toLowerCase().includes("urdf")));
+    if (!urdfs.length) { status("No .urdf file found in what you opened. Include the .urdf and its meshes."); return; }
+    const key = urdfs.sort((a, b) => a.split("/").length - b.split("/").length)[0];
+    cadPose = null; $("cadpose").hidden = true; sensorList = null;
+    await loadURDF(await files.get(key).text(), true, key.split("/").pop());
+    $("srcnote").textContent = `Loaded from your files: ${key}. Nothing is uploaded.`;
+    ["load-default"].forEach(k => $(k).setAttribute("aria-pressed", "false"));
+  } catch (e) { console.error(e); status("Could not load that URDF: " + e.message); }
+}
+$("fileinput").addEventListener("change", e => openFiles([...e.target.files]));
+$("dirinput").addEventListener("change", e => openFiles([...e.target.files]));
+let dragDepth = 0;
+addEventListener("dragenter", e => { e.preventDefault(); dragDepth++; $("drop").hidden = false; });
+addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; $("drop").hidden = true; } });
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", async e => {
+  e.preventDefault(); dragDepth = 0; $("drop").hidden = true;
+  const items = [...(e.dataTransfer.items || [])].map(i => i.webkitGetAsEntry?.()).filter(Boolean);
+  if (items.some(i => i.isDirectory)) {
+    const out = [];
+    const walk = (ent, path) => new Promise(res => {
+      if (ent.isFile) ent.file(f => { Object.defineProperty(f, "webkitRelativePath", { value: path + f.name }); out.push(f); res(); });
+      else { const r = ent.createReader(); const all = []; const read = () => r.readEntries(async es => { if (!es.length) { for (const c of all) await walk(c, path + ent.name + "/"); res(); } else { all.push(...es); read(); } }); read(); }
+    });
+    for (const it of items) await walk(it, "");
+    openFiles(out);
+  } else openFiles([...e.dataTransfer.files]);
+});
+
+// ---------------------------------------------------------------- bundled model
+async function loadDefault() {
+  try {
+    status("Loading pfc_exp3b");
+    const res = await fetch(MODEL_DIR + MODEL_URDF);
+    if (!res.ok) throw new Error(`${res.status} for ${MODEL_DIR + MODEL_URDF}`);
+    files = null; sensorList = null; cadPose = null;
+    await loadURDF(await res.text(), false, "pfc_exp3b");
+    $("srcnote").textContent = "pfc_exp3b from model/: decimated GLB visuals, one merged collision mesh per link." + (LOAD_COLLISION ? "" : " Collision meshes skipped (?collision=0).");
+    try {
+      const pr = await fetch(MODEL_DIR + "cad_pose.json");
+      if (pr.ok) { const J = await pr.json(); const q = J.q_cad_deg || J;
+        cadPose = Object.fromEntries(Object.entries(q).filter(([j, v]) => robot.joints[j] && typeof v === "number").map(([j, v]) => [j, J.q_cad_deg ? v * Math.PI / 180 : v])); }
+    } catch (e) {}
+    $("cadpose").hidden = !cadPose || !Object.keys(cadPose).length;
+    $("load-default").setAttribute("aria-pressed", "true");
+    if (cadPose && Object.keys(cadPose).length) applyCadPose();
+  } catch (e) { console.error(e); status("pfc_exp3b did not load: " + e.message); }
+}
+function applyCadPose() { Object.entries(cadPose).forEach(([j, v]) => robot.joints[j] && setJoint(j, v)); }
+$("load-default").addEventListener("click", loadDefault);
+$("cadpose").addEventListener("click", () => { stopDemo(); if (cadPose) applyCadPose(); });
+loadDefault();
+
+// ---------------------------------------------------------------- loop
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+renderer.setAnimationLoop(now => {
+  if (demo && robot) {
+    const t = (now - t0) / 1000;
+    Object.values(robot.joints).forEach((j, i) => {
+      if (j.jointType === "fixed") return;
+      const [lo, hi] = jointRange(j);
+      const v = j.jointType === "continuous" && /drive/.test(j.name) ? (t * 1.5) % (2 * Math.PI) - Math.PI
+              : (lo + hi) / 2 + (hi - lo) / 2 * 0.6 * Math.sin(t * (reduce ? 0.3 : 0.8) + i * 0.7);
+      setJoint(j.name, v);
+    });
+  }
+  updateAxes(); updateTF(); updateSensorTags(); controls.update(); renderer.render(scene, camera);
+});
+window.__viewer = { get robot() { return robot; }, THREE };
+</script>
+</body></html>

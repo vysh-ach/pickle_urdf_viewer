@@ -1,0 +1,654 @@
+{
+ "inertials": {
+  "base": {
+   "source": "Onshape metadata (234 instances)",
+   "mass_kg": 1087.787
+  },
+  "wheel1_mount": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 13.331
+  },
+  "wheel1_steer": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 9.58
+  },
+  "wheel1_wheel": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 6.068
+  },
+  "wheel2_mount": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 13.331
+  },
+  "wheel2_steer": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 9.58
+  },
+  "wheel2_wheel": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 6.068
+  },
+  "wheel3_mount": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 13.331
+  },
+  "wheel3_steer": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 9.58
+  },
+  "wheel3_wheel": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 6.068
+  },
+  "wheel4_mount": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 13.331
+  },
+  "wheel4_steer": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 9.58
+  },
+  "wheel4_wheel": {
+   "source": "exporter estimate (density 1000 kg/m3; drive unit has no CAD mass)",
+   "mass_kg": 6.068
+  },
+  "att_base_frame": {
+   "source": "none in CAD"
+  },
+  "att_rotating_column": {
+   "source": "Onshape metadata (28 instances)",
+   "mass_kg": 36.75
+  },
+  "att_link_arm": {
+   "source": "Onshape metadata (9 instances)",
+   "mass_kg": 1.444
+  },
+  "att_elbow": {
+   "source": "Onshape metadata (21 instances)",
+   "mass_kg": 11.283
+  },
+  "att_arm": {
+   "source": "Onshape metadata (6 instances)",
+   "mass_kg": 3.205
+  },
+  "att_wrist": {
+   "source": "Onshape metadata (2 instances)",
+   "mass_kg": 0.126
+  },
+  "att_flange": {
+   "source": "Onshape metadata (1 instances)",
+   "mass_kg": 0.123
+  }
+ },
+ "folded": {
+  "arm_base": {
+   "from_link": "att_base_frame",
+   "dill_mass_kg": 111.02,
+   "added_cad_mass_kg": 0.572,
+   "total_mass_kg": 111.592
+  },
+  "arm_a1_body": {
+   "from_link": "att_rotating_column",
+   "dill_mass_kg": 175.205,
+   "added_cad_mass_kg": 36.75,
+   "total_mass_kg": 211.955
+  },
+  "arm_a2_body": {
+   "from_link": "att_link_arm",
+   "dill_mass_kg": 108.86,
+   "added_cad_mass_kg": 1.444,
+   "total_mass_kg": 110.304
+  },
+  "arm_a3_body": {
+   "from_link": "att_elbow",
+   "dill_mass_kg": 76.987,
+   "added_cad_mass_kg": 11.283,
+   "total_mass_kg": 88.27
+  },
+  "arm_a4_body": {
+   "from_link": "att_arm",
+   "dill_mass_kg": 36.937,
+   "added_cad_mass_kg": 3.205,
+   "total_mass_kg": 40.142
+  },
+  "arm_a5_body": {
+   "from_link": "att_wrist",
+   "dill_mass_kg": 16.209,
+   "added_cad_mass_kg": 0.126,
+   "total_mass_kg": 16.335
+  },
+  "arm_a6_body": {
+   "from_link": "att_flange",
+   "dill_mass_kg": 3.62,
+   "added_cad_mass_kg": 0.123,
+   "total_mass_kg": 3.743
+  }
+ },
+ "not_in_cad": [
+  "zed_front_left_upper"
+ ],
+ "dress_pack": {
+  "6656K148_Steel Ball Bearing": {
+   "link": "ELBOW",
+   "gap_mm": 1.47,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.001": {
+   "link": "ELBOW",
+   "gap_mm": 1.46,
+   "round": 0,
+   "tris": 3248
+  },
+  "6656K148_Steel Ball Bearing.002": {
+   "link": "ELBOW",
+   "gap_mm": 1.44,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.003": {
+   "link": "ELBOW",
+   "gap_mm": 1.46,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.004": {
+   "link": "ELBOW",
+   "gap_mm": 1.44,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.005": {
+   "link": "ELBOW",
+   "gap_mm": 1.48,
+   "round": 0,
+   "tris": 3248
+  },
+  "6656K148_Steel Ball Bearing.006": {
+   "link": "ELBOW",
+   "gap_mm": 1.45,
+   "round": 0,
+   "tris": 3250
+  },
+  "6656K148_Steel Ball Bearing.007": {
+   "link": "ELBOW",
+   "gap_mm": 1.44,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.008": {
+   "link": "ELBOW",
+   "gap_mm": 1.48,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.009": {
+   "link": "ELBOW",
+   "gap_mm": 1.47,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.010": {
+   "link": "ELBOW",
+   "gap_mm": 1.45,
+   "round": 0,
+   "tris": 3248
+  },
+  "6656K148_Steel Ball Bearing.011": {
+   "link": "ELBOW",
+   "gap_mm": 1.46,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.012": {
+   "link": "ELBOW",
+   "gap_mm": 1.45,
+   "round": 0,
+   "tris": 3250
+  },
+  "6656K148_Steel Ball Bearing.013": {
+   "link": "ELBOW",
+   "gap_mm": 1.44,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.014": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 2668
+  },
+  "6656K148_Steel Ball Bearing.015": {
+   "link": "ELBOW",
+   "gap_mm": 1.48,
+   "round": 0,
+   "tris": 3252
+  },
+  "6656K148_Steel Ball Bearing.016": {
+   "link": "ELBOW",
+   "gap_mm": 1.44,
+   "round": 0,
+   "tris": 3250
+  },
+  "6656K148_Steel Ball Bearing.017": {
+   "link": "ELBOW",
+   "gap_mm": 1.44,
+   "round": 0,
+   "tris": 3248
+  },
+  "6656K148_Steel Ball Bearing.018": {
+   "link": "ELBOW",
+   "gap_mm": 1.45,
+   "round": 0,
+   "tris": 3248
+  },
+  "6656K148_Steel Ball Bearing.019": {
+   "link": "ELBOW",
+   "gap_mm": 1.46,
+   "round": 0,
+   "tris": 3250
+  },
+  "6656K148_Steel Ball Bearing.021": {
+   "link": "ELBOW",
+   "gap_mm": 1.44,
+   "round": 0,
+   "tris": 3248
+  },
+  "6656K148_Steel Ball Bearing.022": {
+   "link": "ELBOW",
+   "gap_mm": 1.48,
+   "round": 0,
+   "tris": 3250
+  },
+  "CirPattern1[10].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[11]": {
+   "link": "ELBOW",
+   "gap_mm": 1.82,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[12]": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[13]": {
+   "link": "ELBOW",
+   "gap_mm": 1.82,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[14]": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[15]": {
+   "link": "ELBOW",
+   "gap_mm": 1.79,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[16]": {
+   "link": "ELBOW",
+   "gap_mm": 1.8,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[17]": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[18]": {
+   "link": "ELBOW",
+   "gap_mm": 1.84,
+   "round": 0,
+   "tris": 3250
+  },
+  "CirPattern1[19]": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3250
+  },
+  "CirPattern1[1].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.82,
+   "round": 0,
+   "tris": 3248
+  },
+  "CirPattern1[20]": {
+   "link": "ELBOW",
+   "gap_mm": 1.8,
+   "round": 0,
+   "tris": 3250
+  },
+  "CirPattern1[21]": {
+   "link": "ELBOW",
+   "gap_mm": 1.79,
+   "round": 0,
+   "tris": 3250
+  },
+  "CirPattern1[22]": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3250
+  },
+  "CirPattern1[23]": {
+   "link": "ELBOW",
+   "gap_mm": 1.82,
+   "round": 0,
+   "tris": 3250
+  },
+  "CirPattern1[2].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3248
+  },
+  "CirPattern1[3].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.79,
+   "round": 0,
+   "tris": 3248
+  },
+  "CirPattern1[4].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.8,
+   "round": 0,
+   "tris": 3248
+  },
+  "CirPattern1[5].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3248
+  },
+  "CirPattern1[6].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.84,
+   "round": 0,
+   "tris": 3248
+  },
+  "CirPattern1[7].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[8].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.8,
+   "round": 0,
+   "tris": 3252
+  },
+  "CirPattern1[9].008": {
+   "link": "ELBOW",
+   "gap_mm": 1.79,
+   "round": 0,
+   "tris": 3252
+  },
+  "COUNTERSUNK WASHER, M6, STAINLESS STEEL 18-8": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 812
+  },
+  "COUNTERSUNK WASHER, M6, STAINLESS STEEL 18-8.001": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 812
+  },
+  "NUT, M6, NYL, STEEL CLASS 8, ZINC.005": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 6744
+  },
+  "NUT, M6, NYL, STEEL CLASS 8, ZINC.006": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 6744
+  },
+  "PULLEY SHAFT COVER, RETRACTION SYSTEM, G2EP2": {
+   "link": "ELBOW",
+   "gap_mm": 0.25,
+   "round": 0,
+   "tris": 1660
+  },
+  "PULLEY SHAFT, RETRACTION SYSTEM, G2EP2": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 3318
+  },
+  "Revolve4": {
+   "link": "ELBOW",
+   "gap_mm": 1.78,
+   "round": 0,
+   "tris": 3248
+  },
+  "Revolve5": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 2842
+  },
+  "WASHER, M5, CONICAL, STEEL CLASS 8.8, ZINC.005": {
+   "link": "ELBOW",
+   "gap_mm": 0.15,
+   "round": 0,
+   "tris": 464
+  },
+  "WASHER, M5, CONICAL, STEEL CLASS 8.8, ZINC.007": {
+   "link": "ELBOW",
+   "gap_mm": 0.15,
+   "round": 0,
+   "tris": 464
+  },
+  "WASHER, M5, CONICAL, STEEL CLASS 8.8, ZINC.015": {
+   "link": "ELBOW",
+   "gap_mm": 0.15,
+   "round": 0,
+   "tris": 464
+  },
+  "WASHER, M6, FLAT, STEEL CLASS 8.8, ZINC.006": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 464
+  },
+  "WASHER, M6, FLAT, STEEL CLASS 8.8, ZINC.007": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 0,
+   "tris": 464
+  },
+  "6656K148_Steel Ball Bearing.020": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 1,
+   "tris": 2670
+  },
+  "Revolve3.001": {
+   "link": "ELBOW",
+   "gap_mm": 0.0,
+   "round": 1,
+   "tris": 2668
+  },
+  "BARBED FITTING, 1.5\" X 1.5\" STRAIGHT": {
+   "link": "ARM",
+   "gap_mm": 45.48,
+   "round": 5,
+   "tris": 9976
+  },
+  "Fillet1.003": {
+   "link": "MOUNTING FLANGE",
+   "gap_mm": 289.52,
+   "round": 5,
+   "tris": 272
+  },
+  "Fillet1.006": {
+   "link": "ARM",
+   "gap_mm": 40.68,
+   "round": 5,
+   "tris": 272
+  },
+  "Fillet1.013": {
+   "link": "ARM",
+   "gap_mm": 90.44,
+   "round": 5,
+   "tris": 272
+  },
+  "Fillet2.001": {
+   "link": "MOUNTING FLANGE",
+   "gap_mm": 268.6,
+   "round": 5,
+   "tris": 1260
+  },
+  "Fillet2.004": {
+   "link": "ARM",
+   "gap_mm": 15.38,
+   "round": 5,
+   "tris": 1260
+  },
+  "Fillet2.011": {
+   "link": "ARM",
+   "gap_mm": 47.36,
+   "round": 5,
+   "tris": 1260
+  },
+  "HOSE AND CONDUIT CLAMP BOTTOM, DISTAL HOSE ASSEMBLY, G2EP2": {
+   "link": "ELBOW",
+   "gap_mm": 38.35,
+   "round": 5,
+   "tris": 11928
+  },
+  "HOSE AND CONDUIT CLAMP BOTTOM, DISTAL HOSE ASSEMBLY, G2EP2.001": {
+   "link": "ARM",
+   "gap_mm": 22.45,
+   "round": 5,
+   "tris": 11928
+  },
+  "HOSE AND CONDUIT CLAMP BOTTOM, DISTAL HOSE ASSEMBLY, G2EP2.002": {
+   "link": "ARM",
+   "gap_mm": 56.0,
+   "round": 5,
+   "tris": 11928
+  },
+  "HOSE AND CONDUIT CLAMP MIDDLE, DISTAL HOSE ASSEMBLY, G2EP2": {
+   "link": "ARM",
+   "gap_mm": 8.97,
+   "round": 5,
+   "tris": 9884
+  },
+  "HOSE AND CONDUIT CLAMP MIDDLE, DISTAL HOSE ASSEMBLY, G2EP2.001": {
+   "link": "WRIST",
+   "gap_mm": 37.79,
+   "round": 5,
+   "tris": 9884
+  },
+  "HOSE AND CONDUIT CLAMP MIDDLE, DISTAL HOSE ASSEMBLY, G2EP2.002": {
+   "link": "ELBOW",
+   "gap_mm": 37.87,
+   "round": 5,
+   "tris": 9884
+  },
+  "HOSE AND CONDUIT CLAMP TOP, DISTAL HOSE ASSEMBLY, G2EP2": {
+   "link": "ELBOW",
+   "gap_mm": 37.01,
+   "round": 5,
+   "tris": 12120
+  },
+  "HOSE AND CONDUIT CLAMP TOP, DISTAL HOSE ASSEMBLY, G2EP2.001": {
+   "link": "ARM",
+   "gap_mm": 8.87,
+   "round": 5,
+   "tris": 12120
+  },
+  "HOSE AND CONDUIT CLAMP TOP, DISTAL HOSE ASSEMBLY, G2EP2.002": {
+   "link": "WRIST",
+   "gap_mm": 37.35,
+   "round": 5,
+   "tris": 12120
+  },
+  "HOSE BARB, 1.5\"ID, NO CABLE, G2EP2": {
+   "link": "MOUNTING FLANGE",
+   "gap_mm": 264.98,
+   "round": 5,
+   "tris": 7744
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.008": {
+   "link": "ARM",
+   "gap_mm": 11.43,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.009": {
+   "link": "ARM",
+   "gap_mm": 71.13,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.010": {
+   "link": "ARM",
+   "gap_mm": 27.69,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.011": {
+   "link": "WRIST",
+   "gap_mm": 98.39,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.012": {
+   "link": "ELBOW",
+   "gap_mm": 54.41,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.013": {
+   "link": "ARM",
+   "gap_mm": 46.1,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.014": {
+   "link": "ELBOW",
+   "gap_mm": 52.85,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.015": {
+   "link": "ARM",
+   "gap_mm": 66.42,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.016": {
+   "link": "ELBOW",
+   "gap_mm": 54.28,
+   "round": 5,
+   "tris": 34070
+  },
+  "SELF TAPPING SCREW, NO. 10 X 1IN LENGTH, ROUND HEAD.017": {
+   "link": "WRIST",
+   "gap_mm": 45.66,
+   "round": 5,
+   "tris": 34070
+  }
+ }
+}

@@ -1,0 +1,1809 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="pfc_exp3b">
+  <link name="base">
+    <inertial>
+      <origin xyz="-0.582776 0.340574 -0.101760" rpy="0 0 0" />
+      <mass value="1087.786887" />
+      <inertia ixx="3.648190e+02" ixy="2.935987e+01" ixz="8.241595e+01" iyy="5.255706e+02" iyz="-1.183895e+01" izz="6.282568e+02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/base.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel1_mount">
+    <inertial>
+      <origin xyz="-0.037248 -0.014812 0.051166" rpy="0 0 0" />
+      <mass value="13.330815" />
+      <inertia ixx="7.807280e-02" ixy="-2.109543e-02" ixz="8.828600e-04" iyy="1.517854e-01" iyz="4.898072e-03" izz="1.872614e-01" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel1_mount.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel1_mount.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel1_steer">
+    <inertial>
+      <origin xyz="0.000725 -0.018103 -0.086761" rpy="0 0 0" />
+      <mass value="9.579629" />
+      <inertia ixx="7.988451e-02" ixy="-1.327177e-04" ixz="6.262509e-04" iyy="8.256860e-02" iyz="-1.153095e-02" izz="6.722657e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel1_steer.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel1_steer.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel1_wheel">
+    <inertial>
+      <origin xyz="0.000006 -0.001390 0.000044" rpy="0 0 0" />
+      <mass value="6.067952" />
+      <inertia ixx="1.809370e-02" ixy="1.228275e-06" ixz="-1.353364e-06" iyy="2.892632e-02" iyz="9.974759e-06" izz="1.808989e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel1_wheel.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel1_wheel.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel2_mount">
+    <inertial>
+      <origin xyz="0.037243 0.014812 0.051166" rpy="0 0 0" />
+      <mass value="13.330777" />
+      <inertia ixx="7.807271e-02" ixy="-2.109542e-02" ixz="-8.828531e-04" iyy="1.517855e-01" iyz="-4.898032e-03" izz="1.872615e-01" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel2_mount.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel2_mount.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel2_steer">
+    <inertial>
+      <origin xyz="-0.000730 0.018103 -0.086761" rpy="0 0 0" />
+      <mass value="9.579629" />
+      <inertia ixx="7.988451e-02" ixy="-1.327177e-04" ixz="-6.262523e-04" iyy="8.256860e-02" iyz="1.153095e-02" izz="6.722657e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel2_steer.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel2_steer.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel2_wheel">
+    <inertial>
+      <origin xyz="-0.000011 0.001390 0.000044" rpy="0 0 0" />
+      <mass value="6.067957" />
+      <inertia ixx="1.809370e-02" ixy="1.228391e-06" ixz="1.353012e-06" iyy="2.892632e-02" iyz="-9.972786e-06" izz="1.808989e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel2_wheel.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel2_wheel.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel3_mount">
+    <inertial>
+      <origin xyz="0.037243 0.014812 0.051166" rpy="0 0 0" />
+      <mass value="13.330779" />
+      <inertia ixx="7.807273e-02" ixy="-2.109542e-02" ixz="-8.828508e-04" iyy="1.517855e-01" iyz="-4.898031e-03" izz="1.872615e-01" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel3_mount.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel3_mount.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel3_steer">
+    <inertial>
+      <origin xyz="-0.000730 0.018103 -0.086761" rpy="0 0 0" />
+      <mass value="9.579629" />
+      <inertia ixx="7.988452e-02" ixy="-1.327177e-04" ixz="-6.262512e-04" iyy="8.256861e-02" iyz="1.153095e-02" izz="6.722658e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel3_steer.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel3_steer.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel3_wheel">
+    <inertial>
+      <origin xyz="-0.000011 0.001390 0.000044" rpy="0 0 0" />
+      <mass value="6.067954" />
+      <inertia ixx="1.809370e-02" ixy="1.224375e-06" ixz="1.354781e-06" iyy="2.892633e-02" iyz="-9.974390e-06" izz="1.808991e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel3_wheel.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel3_wheel.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel4_mount">
+    <inertial>
+      <origin xyz="-0.037248 -0.014812 0.051166" rpy="0 0 0" />
+      <mass value="13.330770" />
+      <inertia ixx="7.807256e-02" ixy="-2.109564e-02" ixz="8.830194e-04" iyy="1.517848e-01" iyz="4.897973e-03" izz="1.872608e-01" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel4_mount.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel4_mount.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel4_steer">
+    <inertial>
+      <origin xyz="0.000725 -0.018103 -0.086761" rpy="0 0 0" />
+      <mass value="9.579629" />
+      <inertia ixx="7.988452e-02" ixy="-1.327183e-04" ixz="6.262511e-04" iyy="8.256860e-02" iyz="-1.153095e-02" izz="6.722658e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel4_steer.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel4_steer.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel4_wheel">
+    <inertial>
+      <origin xyz="0.000006 -0.001390 0.000044" rpy="0 0 0" />
+      <mass value="6.067962" />
+      <inertia ixx="1.809372e-02" ixy="1.225383e-06" ixz="-1.355671e-06" iyy="2.892635e-02" iyz="9.970088e-06" izz="1.808992e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/wheel4_wheel.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/wheel4_wheel.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel1_mount_fixed" type="fixed">
+    <parent link="base" />
+    <child link="wheel1_mount" />
+    <origin xyz="0.202240 -0.261990 -0.258000" rpy="0.000000 -0.000000 0.000000" />
+  </joint>
+  <joint name="wheel1_steer" type="continuous">
+    <parent link="wheel1_mount" />
+    <child link="wheel1_steer" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit effort="100.0" velocity="3.0" />
+  </joint>
+  <joint name="wheel1_drive" type="continuous">
+    <parent link="wheel1_steer" />
+    <child link="wheel1_wheel" />
+    <origin xyz="0.000000 0.002990 -0.191000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit effort="200.0" velocity="20.0" />
+  </joint>
+  <joint name="wheel2_mount_fixed" type="fixed">
+    <parent link="base" />
+    <child link="wheel2_mount" />
+    <origin xyz="-1.175760 0.987990 -0.258000" rpy="0.000000 -0.000000 0.000000" />
+  </joint>
+  <joint name="wheel2_steer" type="continuous">
+    <parent link="wheel2_mount" />
+    <child link="wheel2_steer" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit effort="100.0" velocity="3.0" />
+  </joint>
+  <joint name="wheel2_drive" type="continuous">
+    <parent link="wheel2_steer" />
+    <child link="wheel2_wheel" />
+    <origin xyz="0.000000 -0.002990 -0.191000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit effort="200.0" velocity="20.0" />
+  </joint>
+  <joint name="wheel3_mount_fixed" type="fixed">
+    <parent link="base" />
+    <child link="wheel3_mount" />
+    <origin xyz="-1.175760 -0.252010 -0.258000" rpy="0.000000 -0.000000 0.000000" />
+  </joint>
+  <joint name="wheel3_steer" type="continuous">
+    <parent link="wheel3_mount" />
+    <child link="wheel3_steer" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit effort="100.0" velocity="3.0" />
+  </joint>
+  <joint name="wheel3_drive" type="continuous">
+    <parent link="wheel3_steer" />
+    <child link="wheel3_wheel" />
+    <origin xyz="0.000000 -0.002990 -0.191000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit effort="200.0" velocity="20.0" />
+  </joint>
+  <joint name="wheel4_mount_fixed" type="fixed">
+    <parent link="base" />
+    <child link="wheel4_mount" />
+    <origin xyz="0.202240 0.998010 -0.258000" rpy="0.000000 -0.000000 0.000000" />
+  </joint>
+  <joint name="wheel4_steer" type="continuous">
+    <parent link="wheel4_mount" />
+    <child link="wheel4_steer" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit effort="100.0" velocity="3.0" />
+  </joint>
+  <joint name="wheel4_drive" type="continuous">
+    <parent link="wheel4_steer" />
+    <child link="wheel4_wheel" />
+    <origin xyz="0.000000 0.002990 -0.191000" rpy="0.000000 -0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit effort="200.0" velocity="20.0" />
+  </joint>
+  <link name="arm_base">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="meshes/kr70/arm_base_visual.glb" />
+      </geometry>
+      <material name="arm_base_material">
+        <color rgba="0.3019607843 0.3019607843 0.3019607843 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.000141 0.000003 0.099488" rpy="0 0 0" />
+      <mass value="111.591818" />
+      <inertia ixx="2.770564e+00" ixy="2.681541e-03" ixz="1.480156e-01" iyy="3.905563e+00" iyz="-7.932244e-04" izz="3.651115e+00" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000000 -0.000000000 0.000000000" />
+      <geometry>
+        <mesh filename="meshes/att_base_frame.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/arm_base.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_a0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_a0_frame" type="fixed">
+    <origin xyz="0 0 0" rpy="3.141592654 0 0" />
+    <parent link="arm_base" />
+    <child link="arm_a0" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_a1_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="meshes/kr70/arm_a1_joint_visual.glb" />
+      </geometry>
+      <material name="arm_a1_joint_material">
+        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.030114 0.008797 -0.511301" rpy="0 0 0" />
+      <mass value="211.955257" />
+      <inertia ixx="1.609070e+01" ixy="5.236822e-01" ixz="5.566502e-01" iyy="1.479585e+01" iyz="1.643798e+00" izz="1.104944e+01" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="3.141592653 -0.000000000 -1.737126208" />
+      <geometry>
+        <mesh filename="meshes/att_rotating_column.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/arm_a1_body.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="camera_mast_base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="camera_mast_base_frame" type="fixed">
+    <origin xyz="-0 0 -0.17" rpy="3.141592654 -0 -1.570796327" />
+    <parent link="arm_a1_body" />
+    <child link="camera_mast_base" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_a1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_a1_frame" type="fixed">
+    <origin xyz="0.175 0 -0.575" rpy="1.570796327 -0 -0" />
+    <parent link="arm_a1_body" />
+    <child link="arm_a1" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_a2_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="meshes/kr70/arm_a2_joint_visual.glb" />
+      </geometry>
+      <material name="arm_a2_joint_material">
+        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.323681 0.000680 -0.003791" rpy="0 0 0" />
+      <mass value="110.303888" />
+      <inertia ixx="3.984135e+00" ixy="3.966129e-02" ixz="1.966921e+00" iyy="1.804600e+01" iyz="4.795734e-02" izz="1.511990e+01" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.575000 -0.175000 -0.000000" rpy="-1.570796326 -1.404466445 -1.570796332" />
+      <geometry>
+        <mesh filename="meshes/att_link_arm.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/arm_a2_body.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_a2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_a2_frame" type="fixed">
+    <origin xyz="0.89 0 -0" rpy="0 -0 0" />
+    <parent link="arm_a2_body" />
+    <child link="arm_a2" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_a3_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="meshes/kr70/arm_a3_joint_visual.glb" />
+      </geometry>
+      <material name="arm_a3_joint_material">
+        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.049146 -0.033440 -0.013508" rpy="0 0 0" />
+      <mass value="88.269785" />
+      <inertia ixx="1.940675e+00" ixy="-3.644373e-03" ixz="-7.895173e-02" iyy="3.129916e+00" iyz="-1.054870e-01" izz="2.962046e+00" />
+    </inertial>
+    <visual>
+      <origin xyz="0.462733 1.400974 -0.000000" rpy="-1.570796326 -1.404466445 2.703689537" />
+      <geometry>
+        <mesh filename="meshes/att_elbow.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/arm_a3_body.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_a3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_a3_frame" type="fixed">
+    <origin xyz="0 -0.05 0" rpy="1.570796327 -0 -1.570796327" />
+    <parent link="arm_a3_body" />
+    <child link="arm_a3" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_a4_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="meshes/kr70/arm_a4_joint_visual.glb" />
+      </geometry>
+      <material name="arm_a4_joint_material">
+        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.000676 0.000304 -0.828338" rpy="0 0 0" />
+      <mass value="40.142181" />
+      <inertia ixx="3.315528e+00" ixy="-2.212830e-03" ixz="2.295529e-03" iyy="3.275993e+00" iyz="1.041784e-01" izz="2.258878e-01" />
+    </inertial>
+    <visual>
+      <origin xyz="0.061267 1.449680 -0.462733" rpy="1.127532603 -0.150509459 0.028831593" />
+      <geometry>
+        <mesh filename="meshes/att_arm.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/arm_a4_body.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_a4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_a4_frame" type="fixed">
+    <origin xyz="0 -0 -1.035" rpy="-1.570796327 0 -0" />
+    <parent link="arm_a4_body" />
+    <child link="arm_a4" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_a5_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="meshes/kr70/arm_a5_joint_visual.glb" />
+      </geometry>
+      <material name="arm_a5_joint_material">
+        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.001124 0.035152 -0.033057" rpy="0 0 0" />
+      <mass value="16.335469" />
+      <inertia ixx="1.403883e-01" ixy="-1.131464e-03" ixz="-8.022009e-04" iyy="1.002591e-01" iyz="1.068740e-02" izz="1.012588e-01" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.110007 -0.564926 1.449680" rpy="2.702653164 -0.028505557 -0.449545999" />
+      <geometry>
+        <mesh filename="meshes/att_wrist.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/arm_a5_body.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_a5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_a5_frame" type="fixed">
+    <origin xyz="0 0 0" rpy="1.570796327 -0 0" />
+    <parent link="arm_a5_body" />
+    <child link="arm_a5" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_a6_body">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="meshes/kr70/arm_a6_joint_visual.glb" />
+      </geometry>
+      <material name="arm_a6_joint_material">
+        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.006300 0.005805 -0.174533" rpy="0 0 0" />
+      <mass value="3.743249" />
+      <inertia ixx="1.698064e-02" ixy="-4.049066e-03" ixz="5.435003e-03" iyy="1.809543e-02" iyz="5.170705e-03" izz="1.480924e-02" />
+    </inertial>
+    <visual>
+      <origin xyz="-1.243826 0.752709 0.564926" rpy="1.118105770 -0.449349992 0.982503552" />
+      <geometry>
+        <mesh filename="meshes/att_flange.glb" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/arm_a6_body.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_a6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_a6_frame" type="fixed">
+    <origin xyz="0 0 -0.185" rpy="3.141592654 -0 -3.141592654" />
+    <parent link="arm_a6_body" />
+    <child link="arm_a6" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="arm_flange">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_flange_frame" type="fixed">
+    <origin xyz="0 0 -0.185" rpy="-3.141592654 -0 3.141592654" />
+    <parent link="arm_a6_body" />
+    <child link="arm_flange" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <joint name="arm_a1_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="3.141592654 -0 0" />
+    <parent link="arm_base" />
+    <child link="arm_a1_body" />
+    <axis xyz="0 0 1" />
+    <limit effort="5.528892E3" lower="-3.2288591125E0" upper="3.2288591125E0" velocity="3.14159265358979E0" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="arm_a2_joint" type="revolute">
+    <origin xyz="0.175 -0 -0.575" rpy="1.570796327 0 -0" />
+    <parent link="arm_a1_body" />
+    <child link="arm_a2_body" />
+    <axis xyz="0 0 1" />
+    <limit effort="4.63521860979619E3" lower="-3.0543261875E0" upper="1.04719755E0" velocity="2.75719614004311E0" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="arm_a3_joint" type="revolute">
+    <origin xyz="0.89 0 0" rpy="0 0 0" />
+    <parent link="arm_a2_body" />
+    <child link="arm_a3_body" />
+    <axis xyz="0 0 1" />
+    <limit effort="1.78564006036566E3" lower="-2.0943951E0" upper="2.8797932625E0" velocity="2.79252680319093E0" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="arm_a4_joint" type="revolute">
+    <origin xyz="-0 -0.05 -0" rpy="1.570796327 -0 -1.570796327" />
+    <parent link="arm_a3_body" />
+    <child link="arm_a4_body" />
+    <axis xyz="0 0 1" />
+    <limit effort="6.45625632046567E2" lower="-3.14159265E0" upper="3.14159265E0" velocity="4.01425727958696E0" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="arm_a5_joint" type="revolute">
+    <origin xyz="0 -0 -1.035" rpy="-1.570796327 0 0" />
+    <parent link="arm_a4_body" />
+    <child link="arm_a5_body" />
+    <axis xyz="0 0 1" />
+    <limit effort="5.8309335940288E2" lower="-2.1816615625E0" upper="2.1816615625E0" velocity="4.01425727958696E0" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <joint name="arm_a6_joint" type="revolute">
+    <origin xyz="-0 0 -0" rpy="1.570796327 0 -0" />
+    <parent link="arm_a5_body" />
+    <child link="arm_a6_body" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.39155998042573E2" lower="-6.108652375E0" upper="6.108652375E0" velocity="5.58505360638185E0" />
+    <joint_properties friction="0.0" />
+  </joint>
+  <link name="ft_root">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/no_six_dof/ft_root.glb" />
+      </geometry>
+      <material name="ft_root_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/ft_root.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="ft_link">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="ft_link_frame" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="ft_root" />
+    <child link="ft_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <joint name="arm_flange_to_ft_root" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="arm_flange" />
+    <child link="ft_root" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="eef_body">
+    <inertial>
+      <origin xyz="-0.032076 0.002053 0.049538" rpy="0 0 0" />
+      <mass value="12.9111" />
+      <inertia ixx="0.112765" ixy="0.00318958" ixz="-0.00835169" iyy="0.175154" iyz="0.000456577" izz="0.249258" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.028" rpy="0 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/eef_body.glb" />
+      </geometry>
+      <material name="eef_body_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.125 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.035 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.17 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.125 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.125 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.17 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.17 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.125 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.125 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.17 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.035 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.035 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.035 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.17 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.035 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.125 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.035 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.17 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.1 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.145 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.145 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.055 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.055 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.1 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.055 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.145 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.1 0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.12549 0.470588 0.188235 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.145 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.1 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.1 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.1 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.145 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.01 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.055 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.055 -0.12 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.055 -0.072 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.145 -0.024 0.095" rpy="-3.14159 0 -3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
+        <color rgba="0.235294 0.952941 0.368627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/eef_body.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_eef">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_eef_frame" type="fixed">
+    <origin xyz="-0.0125 0 0.1398" rpy="0 0 0" />
+    <parent link="eef_body" />
+    <child link="arm_eef" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="range_finder_1">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="range_finder_1_frame" type="fixed">
+    <origin xyz="-0.1025 0.096 0.0650136" rpy="0 0 0" />
+    <parent link="eef_body" />
+    <child link="range_finder_1" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="range_finder_2">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="range_finder_2_frame" type="fixed">
+    <origin xyz="0.0775 0.096 0.0650136" rpy="0 0 0" />
+    <parent link="eef_body" />
+    <child link="range_finder_2" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="range_finder_3">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="range_finder_3_frame" type="fixed">
+    <origin xyz="0.0775 -0.096 0.0650136" rpy="0 0 0" />
+    <parent link="eef_body" />
+    <child link="range_finder_3" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="range_finder_4">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="range_finder_4_frame" type="fixed">
+    <origin xyz="-0.1025 -0.096 0.0650136" rpy="0 0 0" />
+    <parent link="eef_body" />
+    <child link="range_finder_4" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="eef_shelf">
+    <inertial>
+      <origin xyz="-0.0984778 -0.0231943 0.120879" rpy="0 0 0" />
+      <mass value="3.06311" />
+      <inertia ixx="0.0286907" ixy="0.00134088" ixz="-0.000422079" iyy="0.0340044" iyz="0.000605325" izz="0.00919954" />
+    </inertial>
+    <visual>
+      <origin xyz="0.233505 -0.115381 0.119925" rpy="1.5708 0 -3.09996" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/eef_shelf.glb" />
+      </geometry>
+      <material name="eef_shelf_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.156 -0.002 0.047925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.066 -0.00199991 0.191925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.066 -0.00199991 0.143925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.156 -0.002 0.191925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.111 -0.00199996 0.047925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.156 -0.002 0.239925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.066 -0.00199991 0.095925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.111 -0.00199996 0.191925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.066 -0.00199991 -7.5e-05" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.066 -0.00199991 0.047925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.066 -0.00199991 0.239925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.156 -0.002 -7.5e-05" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.111 -0.00199996 0.239925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.111 -0.00199996 -7.5e-05" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_4_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.196078 0.729412 0.294118 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.156 -0.002 0.095925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_5_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.541176 0.682353 0.839216 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.111 -0.00199996 0.143925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_5_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.541176 0.682353 0.839216 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.156 -0.002 0.143925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_5_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.541176 0.682353 0.839216 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.111 -0.00199996 0.095925" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
+      </geometry>
+      <material name="zone_5_schmalz_spb2_40_elastodur_material">
+        <color rgba="0.541176 0.682353 0.839216 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/collision/eef_shelf.glb" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_eef_shelf">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="arm_eef_shelf_frame" type="fixed">
+    <origin xyz="-0.111 0.0427998 0.119925" rpy="-1.5708 0 0" />
+    <parent link="eef_shelf" />
+    <child link="arm_eef_shelf" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="range_finder_5">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="range_finder_5_frame" type="fixed">
+    <origin xyz="-0.1335 -0.0319866 0.215925" rpy="-1.5708 0 0" />
+    <parent link="eef_shelf" />
+    <child link="range_finder_5" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="range_finder_6">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="range_finder_6_frame" type="fixed">
+    <origin xyz="-0.1335 -0.0319866 0.023925" rpy="-1.5708 0 0" />
+    <parent link="eef_shelf" />
+    <child link="range_finder_6" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <joint name="eef_shelf" type="revolute">
+    <origin xyz="-0.2285 0.119925 0.097" rpy="1.5708 0 0" />
+    <parent link="eef_body" />
+    <child link="eef_shelf" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-1.570796" upper="0" />
+  </joint>
+  <joint name="ft_link_to_eef_body" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="ft_link" />
+    <child link="eef_body" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <joint name="base_to_arm_base" type="fixed">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000000 -0.000000000 -0.000000000" />
+    <parent link="base" />
+    <child link="arm_base" />
+  </joint>
+  <link name="lidar_1_link" />
+  <joint name="lidar_1_joint" type="fixed">
+    <origin xyz="0.355872 0.400802 0.100524" rpy="-0.000000 -0.000000 -1.570796" />
+    <parent link="base" />
+    <child link="lidar_1_link" />
+  </joint>
+  <link name="lidar_3_link" />
+  <joint name="lidar_3_joint" type="fixed">
+    <origin xyz="-1.250180 -0.373900 1.107550" rpy="-0.000000 -0.000000 -1.570796" />
+    <parent link="base" />
+    <child link="lidar_3_link" />
+  </joint>
+  <link name="lidar_right_tower_low_link" />
+  <joint name="lidar_right_tower_low_joint" type="fixed">
+    <origin xyz="-1.415140 -0.373900 1.044400" rpy="0.000000 0.000000 1.570796" />
+    <parent link="base" />
+    <child link="lidar_right_tower_low_link" />
+  </joint>
+  <link name="lidar_left_tower_mid_link" />
+  <joint name="lidar_left_tower_mid_joint" type="fixed">
+    <origin xyz="-1.415140 1.109900 1.214400" rpy="0.000000 0.000000 1.570796" />
+    <parent link="base" />
+    <child link="lidar_left_tower_mid_link" />
+  </joint>
+  <link name="lidar_left_tower_top_link" />
+  <joint name="lidar_left_tower_top_joint" type="fixed">
+    <origin xyz="-1.232860 1.109900 1.455400" rpy="0.000000 -0.000000 -1.570796" />
+    <parent link="base" />
+    <child link="lidar_left_tower_top_link" />
+  </joint>
+  <link name="zed_front_left_link" />
+  <joint name="zed_front_left_joint" type="fixed">
+    <origin xyz="0.400250 0.499590 0.044500" rpy="0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="zed_front_left_link" />
+  </joint>
+  <link name="zed_front_left_optical_frame" />
+  <joint name="zed_front_left_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zed_front_left_link" />
+    <child link="zed_front_left_optical_frame" />
+  </joint>
+  <link name="zed_front_right_link" />
+  <joint name="zed_front_right_joint" type="fixed">
+    <origin xyz="0.403695 -0.332000 -0.068100" rpy="0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="zed_front_right_link" />
+  </joint>
+  <link name="zed_front_right_optical_frame" />
+  <joint name="zed_front_right_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zed_front_right_link" />
+    <child link="zed_front_right_optical_frame" />
+  </joint>
+  <link name="zed_bc_camera_3_link" />
+  <joint name="zed_bc_camera_3_joint" type="fixed">
+    <origin xyz="-1.227200 1.049220 1.500940" rpy="0.000000 -0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="zed_bc_camera_3_link" />
+  </joint>
+  <link name="zed_bc_camera_3_optical_frame" />
+  <joint name="zed_bc_camera_3_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zed_bc_camera_3_link" />
+    <child link="zed_bc_camera_3_optical_frame" />
+  </joint>
+  <link name="zed_arm_right_link" />
+  <joint name="zed_arm_right_joint" type="fixed">
+    <origin xyz="0.345994 -0.056266 -0.172351" rpy="1.570802 0.000012 0.000080" />
+    <parent link="arm_a3_body" />
+    <child link="zed_arm_right_link" />
+  </joint>
+  <link name="zed_arm_right_optical_frame" />
+  <joint name="zed_arm_right_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zed_arm_right_link" />
+    <child link="zed_arm_right_optical_frame" />
+  </joint>
+  <link name="zed_arm_left_link" />
+  <joint name="zed_arm_left_joint" type="fixed">
+    <origin xyz="0.345999 -0.056268 0.172337" rpy="1.570802 0.000012 0.000080" />
+    <parent link="arm_a3_body" />
+    <child link="zed_arm_left_link" />
+  </joint>
+  <link name="zed_arm_left_optical_frame" />
+  <joint name="zed_arm_left_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zed_arm_left_link" />
+    <child link="zed_arm_left_optical_frame" />
+  </joint>
+  <link name="zed_mast_link" />
+  <joint name="zed_mast_joint" type="fixed">
+    <origin xyz="0.208437 -0.154997 -0.729742" rpy="-3.141593 0.000000 0.000013" />
+    <parent link="arm_a1_body" />
+    <child link="zed_mast_link" />
+  </joint>
+  <link name="zed_mast_optical_frame" />
+  <joint name="zed_mast_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zed_mast_link" />
+    <child link="zed_mast_optical_frame" />
+  </joint>
+  <link name="oak_d_observer_3_link" />
+  <joint name="oak_d_observer_3_joint" type="fixed">
+    <origin xyz="-1.447671 1.073275 1.363768" rpy="0.000000 0.707297 -2.577747" />
+    <parent link="base" />
+    <child link="oak_d_observer_3_link" />
+  </joint>
+  <link name="oak_d_observer_3_optical_frame" />
+  <joint name="oak_d_observer_3_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="oak_d_observer_3_link" />
+    <child link="oak_d_observer_3_optical_frame" />
+  </joint>
+  <link name="oak_d_2_link" />
+  <joint name="oak_d_2_joint" type="fixed">
+    <origin xyz="-1.358339 0.399000 -0.119814" rpy="0.000000 -0.261799 3.141593" />
+    <parent link="base" />
+    <child link="oak_d_2_link" />
+  </joint>
+  <link name="oak_d_2_optical_frame" />
+  <joint name="oak_d_2_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="oak_d_2_link" />
+    <child link="oak_d_2_optical_frame" />
+  </joint>
+  <link name="reolink_camera_link" />
+  <joint name="reolink_camera_joint" type="fixed">
+    <origin xyz="-1.221400 1.001950 1.366400" rpy="0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="reolink_camera_link" />
+  </joint>
+  <link name="reolink_camera_optical_frame" />
+  <joint name="reolink_camera_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="reolink_camera_link" />
+    <child link="reolink_camera_optical_frame" />
+  </joint>
+  <link name="observer_1_link" />
+  <joint name="observer_1_joint" type="fixed">
+    <origin xyz="-1.272303 -0.298914 1.186655" rpy="0.000000 0.519356 1.090089" />
+    <parent link="base" />
+    <child link="observer_1_link" />
+  </joint>
+  <link name="observer_1_optical_frame" />
+  <joint name="observer_1_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="observer_1_link" />
+    <child link="observer_1_optical_frame" />
+  </joint>
+  <link name="observer_2_link" />
+  <joint name="observer_2_joint" type="fixed">
+    <origin xyz="-1.007707 -0.281064 0.746122" rpy="0.000000 -0.174533 2.356194" />
+    <parent link="base" />
+    <child link="observer_2_link" />
+  </joint>
+  <link name="observer_2_optical_frame" />
+  <joint name="observer_2_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="observer_2_link" />
+    <child link="observer_2_optical_frame" />
+  </joint>
+  <link name="observer_3_link" />
+  <joint name="observer_3_joint" type="fixed">
+    <origin xyz="-1.468883 1.059366 1.414877" rpy="0.000000 0.707297 -2.577747" />
+    <parent link="base" />
+    <child link="observer_3_link" />
+  </joint>
+  <link name="observer_3_optical_frame" />
+  <joint name="observer_3_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="observer_3_link" />
+    <child link="observer_3_optical_frame" />
+  </joint>
+  <link name="zedx_mast_top_middle_link" />
+  <joint name="zedx_mast_top_middle_joint" type="fixed">
+    <origin xyz="-0.024215 0.518237 -1.351712" rpy="-3.141593 0.392699 1.832609" />
+    <parent link="arm_a1_body" />
+    <child link="zedx_mast_top_middle_link" />
+  </joint>
+  <link name="zedx_mast_top_middle_optical_frame" />
+  <joint name="zedx_mast_top_middle_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zedx_mast_top_middle_link" />
+    <child link="zedx_mast_top_middle_optical_frame" />
+  </joint>
+  <link name="zedx_mast_bottom_left_link" />
+  <joint name="zedx_mast_bottom_left_joint" type="fixed">
+    <origin xyz="0.040846 0.537722 -1.298686" rpy="-3.141593 -0.417613 0.721550" />
+    <parent link="arm_a1_body" />
+    <child link="zedx_mast_bottom_left_link" />
+  </joint>
+  <link name="zedx_mast_bottom_left_optical_frame" />
+  <joint name="zedx_mast_bottom_left_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zedx_mast_bottom_left_link" />
+    <child link="zedx_mast_bottom_left_optical_frame" />
+  </joint>
+  <link name="zedx_mast_bottom_middle_link" />
+  <joint name="zedx_mast_bottom_middle_joint" type="fixed">
+    <origin xyz="-0.026802 0.519607 -1.298675" rpy="-3.141593 -0.785398 1.832609" />
+    <parent link="arm_a1_body" />
+    <child link="zedx_mast_bottom_middle_link" />
+  </joint>
+  <link name="zedx_mast_bottom_middle_optical_frame" />
+  <joint name="zedx_mast_bottom_middle_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zedx_mast_bottom_middle_link" />
+    <child link="zedx_mast_bottom_middle_optical_frame" />
+  </joint>
+  <link name="zedx_mast_bottom_right_link" />
+  <joint name="zedx_mast_bottom_right_joint" type="fixed">
+    <origin xyz="-0.094444 0.501470 -1.298686" rpy="-3.141593 -0.417613 2.943668" />
+    <parent link="arm_a1_body" />
+    <child link="zedx_mast_bottom_right_link" />
+  </joint>
+  <link name="zedx_mast_bottom_right_optical_frame" />
+  <joint name="zedx_mast_bottom_right_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zedx_mast_bottom_right_link" />
+    <child link="zedx_mast_bottom_right_optical_frame" />
+  </joint>
+  <link name="zedx_mast_top_right_link" />
+  <joint name="zedx_mast_top_right_joint" type="fixed">
+    <origin xyz="-0.091856 0.500096 -1.351706" rpy="-3.141593 0.221300 2.829207" />
+    <parent link="arm_a1_body" />
+    <child link="zedx_mast_top_right_link" />
+  </joint>
+  <link name="zedx_mast_top_right_optical_frame" />
+  <joint name="zedx_mast_top_right_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zedx_mast_top_right_link" />
+    <child link="zedx_mast_top_right_optical_frame" />
+  </joint>
+  <link name="zedx_mast_top_left_link" />
+  <joint name="zedx_mast_top_left_joint" type="fixed">
+    <origin xyz="0.043433 0.536349 -1.351706" rpy="-3.141593 0.221300 0.836011" />
+    <parent link="arm_a1_body" />
+    <child link="zedx_mast_top_left_link" />
+  </joint>
+  <link name="zedx_mast_top_left_optical_frame" />
+  <joint name="zedx_mast_top_left_optical_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+    <parent link="zedx_mast_top_left_link" />
+    <child link="zedx_mast_top_left_optical_frame" />
+  </joint>
+  <link name="frame_conveyor_rear_left" />
+  <joint name="frame_conveyor_rear_left_joint" type="fixed">
+    <origin xyz="-1.768265 0.837170 0.562828" rpy="0.000000 -0.087266 0.139626" />
+    <parent link="base" />
+    <child link="frame_conveyor_rear_left" />
+  </joint>
+  <link name="frame_conveyor_rear_right" />
+  <joint name="frame_conveyor_rear_right_joint" type="fixed">
+    <origin xyz="-1.683363 0.233057 0.562828" rpy="0.000000 -0.087266 0.139626" />
+    <parent link="base" />
+    <child link="frame_conveyor_rear_right" />
+  </joint>
+  <link name="mc_base_robot_g2ep2_origin" />
+  <joint name="mc_base_robot_g2ep2_origin_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="-0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="mc_base_robot_g2ep2_origin" />
+  </joint>
+  <link name="mc_pt_frame_and_sensors_g2ep2_pt_assembly_origin" />
+  <joint name="mc_pt_frame_and_sensors_g2ep2_pt_assembly_origin_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="-0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="mc_pt_frame_and_sensors_g2ep2_pt_assembly_origin" />
+  </joint>
+  <link name="mc_frame_weldment_pfc_adapter_mate_connector_1" />
+  <joint name="mc_frame_weldment_pfc_adapter_mate_connector_1_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="mc_frame_weldment_pfc_adapter_mate_connector_1" />
+  </joint>
+  <link name="mc_link_arm_kuka_kr_70_r2100_mate_connector_1" />
+  <joint name="mc_link_arm_kuka_kr_70_r2100_mate_connector_1_joint" type="fixed">
+    <origin xyz="0.850000 -0.025003 -0.207002" rpy="-3.141593 -0.000013 -1.570796" />
+    <parent link="arm_a2_body" />
+    <child link="mc_link_arm_kuka_kr_70_r2100_mate_connector_1" />
+  </joint>
+  <link name="mc_conduit_bracket_dress_pack_mate_connector_1" />
+  <joint name="mc_conduit_bracket_dress_pack_mate_connector_1_joint" type="fixed">
+    <origin xyz="0.000000 -0.000002 -0.116502" rpy="1.570786 -1.570783 1.570807" />
+    <parent link="arm_a2_body" />
+    <child link="mc_conduit_bracket_dress_pack_mate_connector_1" />
+  </joint>
+  <link name="mc_hose_mount_bracket_base_a2_internal_bottom_mate_connector_1" />
+  <joint name="mc_hose_mount_bracket_base_a2_internal_bottom_mate_connector_1_joint" type="fixed">
+    <origin xyz="0.214305 0.025468 -0.260455" rpy="1.570796 0.000013 1.570796" />
+    <parent link="arm_a2_body" />
+    <child link="mc_hose_mount_bracket_base_a2_internal_bottom_mate_connector_1" />
+  </joint>
+  <link name="mc_bracket_fiducial_base_assembly_origin" />
+  <joint name="mc_bracket_fiducial_base_assembly_origin_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="-0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="mc_bracket_fiducial_base_assembly_origin" />
+  </joint>
+  <link name="mc_baseplate_compressor_housing_mate_connector_1" />
+  <joint name="mc_baseplate_compressor_housing_mate_connector_1_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="mc_baseplate_compressor_housing_mate_connector_1" />
+  </joint>
+  <link name="mc_pt_frame_g2ep2_origin_pt_frame" />
+  <joint name="mc_pt_frame_g2ep2_origin_pt_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="-0.000000 0.000000 -0.000000" />
+    <parent link="base" />
+    <child link="mc_pt_frame_g2ep2_origin_pt_frame" />
+  </joint>
+</robot>

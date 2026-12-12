@@ -1,0 +1,580 @@
+[
+ {
+  "name": "lidar_1",
+  "kind": "lidar",
+  "parent": "base",
+  "xyz_cad": [
+   0.3559,
+   0.4008,
+   0.1005
+  ],
+  "facing_cad": null,
+  "joint_xyz": [
+   0.355872,
+   0.400802,
+   0.100524
+  ],
+  "joint_rpy": [
+   -0.0,
+   -0.0,
+   -1.570796
+  ],
+  "source": "front lidar (new in this CAD)"
+ },
+ {
+  "name": "lidar_3",
+  "kind": "lidar",
+  "parent": "base",
+  "xyz_cad": [
+   -1.2502,
+   -0.3739,
+   1.1076
+  ],
+  "facing_cad": null,
+  "joint_xyz": [
+   -1.25018,
+   -0.3739,
+   1.10755
+  ],
+  "joint_rpy": [
+   -0.0,
+   -0.0,
+   -1.570796
+  ],
+  "source": "LIDAR 3 BRACKET; right tower"
+ },
+ {
+  "name": "lidar_right_tower_low",
+  "kind": "lidar",
+  "parent": "base",
+  "xyz_cad": [
+   -1.4151,
+   -0.3739,
+   1.0444
+  ],
+  "facing_cad": null,
+  "joint_xyz": [
+   -1.41514,
+   -0.3739,
+   1.0444
+  ],
+  "joint_rpy": [
+   0.0,
+   0.0,
+   1.570796
+  ],
+  "source": "LIDAR 2 4 AND 5 BRACKET (one of 2/4/5)"
+ },
+ {
+  "name": "lidar_left_tower_mid",
+  "kind": "lidar",
+  "parent": "base",
+  "xyz_cad": [
+   -1.4151,
+   1.1099,
+   1.2144
+  ],
+  "facing_cad": null,
+  "joint_xyz": [
+   -1.41514,
+   1.1099,
+   1.2144
+  ],
+  "joint_rpy": [
+   0.0,
+   0.0,
+   1.570796
+  ],
+  "source": "LIDAR 2 4 AND 5 BRACKET (one of 2/4/5)"
+ },
+ {
+  "name": "lidar_left_tower_top",
+  "kind": "lidar",
+  "parent": "base",
+  "xyz_cad": [
+   -1.2329,
+   1.1099,
+   1.4554
+  ],
+  "facing_cad": null,
+  "joint_xyz": [
+   -1.23286,
+   1.1099,
+   1.4554
+  ],
+  "joint_rpy": [
+   0.0,
+   -0.0,
+   -1.570796
+  ],
+  "source": "LIDAR 2 4 AND 5 BRACKET (one of 2/4/5)"
+ },
+ {
+  "name": "zed_front_left",
+  "kind": "zed",
+  "parent": "base",
+  "xyz_cad": [
+   0.4002,
+   0.4996,
+   0.0445
+  ],
+  "facing_cad": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "joint_xyz": [
+   0.40025,
+   0.49959,
+   0.0445
+  ],
+  "joint_rpy": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "source": "ZED X One on FRONT LEFT BC CAMERA BRACKET"
+ },
+ {
+  "name": "zed_front_right",
+  "kind": "zed",
+  "parent": "base",
+  "xyz_cad": [
+   0.4037,
+   -0.332,
+   -0.0681
+  ],
+  "facing_cad": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "joint_xyz": [
+   0.403695,
+   -0.332,
+   -0.0681
+  ],
+  "joint_rpy": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "source": "ZED X One, front right (new in this CAD)"
+ },
+ {
+  "name": "zed_bc_camera_3",
+  "kind": "zed",
+  "parent": "base",
+  "xyz_cad": [
+   -1.2272,
+   1.0492,
+   1.5009
+  ],
+  "facing_cad": [
+   1.0,
+   -0.0,
+   0.0
+  ],
+  "joint_xyz": [
+   -1.2272,
+   1.04922,
+   1.50094
+  ],
+  "joint_rpy": [
+   0.0,
+   -0.0,
+   -0.0
+  ],
+  "source": "ZED X One on BC CAMERA 3 BRACKET, left tower top"
+ },
+ {
+  "name": "zed_arm_right",
+  "kind": "zed",
+  "parent": "arm_a3_body",
+  "xyz_cad": [
+   -0.2548,
+   -0.4766,
+   1.3692
+  ],
+  "facing_cad": [
+   -0.15,
+   -0.893,
+   -0.424
+  ],
+  "joint_xyz": [
+   0.345994,
+   -0.056266,
+   -0.172351
+  ],
+  "joint_rpy": [
+   1.570802,
+   1.2e-05,
+   8e-05
+  ],
+  "source": "ZED X One on BC CAMERA ARM MOUNT ASSEMBLY"
+ },
+ {
+  "name": "zed_arm_left",
+  "kind": "zed",
+  "parent": "arm_a3_body",
+  "xyz_cad": [
+   0.0852,
+   -0.5337,
+   1.3692
+  ],
+  "facing_cad": [
+   -0.15,
+   -0.893,
+   -0.424
+  ],
+  "joint_xyz": [
+   0.345999,
+   -0.056268,
+   0.172337
+  ],
+  "joint_rpy": [
+   1.570802,
+   1.2e-05,
+   8e-05
+  ],
+  "source": "ZED X One on BC CAMERA ARM MOUNT ASSEMBLY"
+ },
+ {
+  "name": "zed_mast",
+  "kind": "zed",
+  "parent": "arm_a1_body",
+  "xyz_cad": [
+   0.1183,
+   -0.2312,
+   0.7297
+  ],
+  "facing_cad": [
+   -0.166,
+   -0.986,
+   -0.0
+  ],
+  "joint_xyz": [
+   0.208437,
+   -0.154997,
+   -0.729742
+  ],
+  "joint_rpy": [
+   -3.141593,
+   0.0,
+   1.3e-05
+  ],
+  "source": "ZED X One on MAST ASSEMBLY (rotates with A1)"
+ },
+ {
+  "name": "oak_d_observer_3",
+  "kind": "oak",
+  "parent": "base",
+  "xyz_cad": [
+   -1.4477,
+   1.0733,
+   1.3638
+  ],
+  "facing_cad": [
+   -0.642,
+   -0.406,
+   -0.65
+  ],
+  "joint_xyz": [
+   -1.447671,
+   1.073275,
+   1.363768
+  ],
+  "joint_rpy": [
+   0.0,
+   0.707297,
+   -2.577747
+  ],
+  "source": "OAK-D (234384_EP01) inside the OBSERVER 3 housing"
+ },
+ {
+  "name": "oak_d_2",
+  "kind": "oak",
+  "parent": "base",
+  "xyz_cad": [
+   -1.3583,
+   0.399,
+   -0.1198
+  ],
+  "facing_cad": [
+   -0.966,
+   0.0,
+   0.259
+  ],
+  "joint_xyz": [
+   -1.358339,
+   0.399,
+   -0.119814
+  ],
+  "joint_rpy": [
+   0.0,
+   -0.261799,
+   3.141593
+  ],
+  "source": "OAK-D (234384_EP01), rear under the deck (new in this CAD)"
+ },
+ {
+  "name": "reolink_camera",
+  "kind": "reolink",
+  "parent": "base",
+  "xyz_cad": [
+   -1.2214,
+   1.002,
+   1.3664
+  ],
+  "facing_cad": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "joint_xyz": [
+   -1.2214,
+   1.00195,
+   1.3664
+  ],
+  "joint_rpy": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "source": "REOLINK CAMERA 4mm BLACK"
+ },
+ {
+  "name": "observer_1",
+  "kind": "observer",
+  "parent": "base",
+  "xyz_cad": [
+   -1.2723,
+   -0.2989,
+   1.1867
+  ],
+  "facing_cad": [
+   0.401,
+   0.77,
+   -0.496
+  ],
+  "joint_xyz": [
+   -1.272303,
+   -0.298914,
+   1.186655
+  ],
+  "joint_rpy": [
+   0.0,
+   0.519356,
+   1.090089
+  ],
+  "source": "OBSERVER 1 housing (MB2407 lens)"
+ },
+ {
+  "name": "observer_2",
+  "kind": "observer",
+  "parent": "base",
+  "xyz_cad": [
+   -1.0077,
+   -0.2811,
+   0.7461
+  ],
+  "facing_cad": [
+   -0.696,
+   0.696,
+   0.174
+  ],
+  "joint_xyz": [
+   -1.007707,
+   -0.281064,
+   0.746122
+  ],
+  "joint_rpy": [
+   0.0,
+   -0.174533,
+   2.356194
+  ],
+  "source": "OBSERVER 2 housing (MB2407 lens)"
+ },
+ {
+  "name": "observer_3",
+  "kind": "observer",
+  "parent": "base",
+  "xyz_cad": [
+   -1.4689,
+   1.0594,
+   1.4149
+  ],
+  "facing_cad": [
+   -0.642,
+   -0.406,
+   -0.65
+  ],
+  "joint_xyz": [
+   -1.468883,
+   1.059366,
+   1.414877
+  ],
+  "joint_rpy": [
+   0.0,
+   0.707297,
+   -2.577747
+  ],
+  "source": "OBSERVER 3 housing (MB2407 lens), holds oak_d_observer_3"
+ },
+ {
+  "name": "zedx_mast_top_middle",
+  "kind": "zedx",
+  "parent": "arm_a1_body",
+  "xyz_cad": [
+   -0.5071,
+   0.1097,
+   1.3517
+  ],
+  "facing_cad": [
+   -0.84,
+   0.384,
+   0.383
+  ],
+  "joint_xyz": [
+   -0.024215,
+   0.518237,
+   -1.351712
+  ],
+  "joint_rpy": [
+   -3.141593,
+   0.392699,
+   1.832609
+  ],
+  "source": "ZED X on the mast camera bracket; pose from its housing node (1.3 mm from the ECO-000333 frame in arm_a1_body)"
+ },
+ {
+  "name": "zedx_mast_bottom_left",
+  "kind": "zedx",
+  "parent": "arm_a1_body",
+  "xyz_cad": [
+   -0.5371,
+   0.0487,
+   1.2987
+  ],
+  "facing_cad": [
+   -0.709,
+   -0.577,
+   -0.406
+  ],
+  "joint_xyz": [
+   0.040846,
+   0.537722,
+   -1.298686
+  ],
+  "joint_rpy": [
+   -3.141593,
+   -0.417613,
+   0.72155
+  ],
+  "source": "ZED X on the mast camera bracket; pose from its housing node (7.8 mm from the ECO-000333 frame in arm_a1_body)"
+ },
+ {
+  "name": "zedx_mast_bottom_middle",
+  "kind": "zedx",
+  "parent": "arm_a1_body",
+  "xyz_cad": [
+   -0.508,
+   0.1125,
+   1.2987
+  ],
+  "facing_cad": [
+   -0.643,
+   0.294,
+   -0.707
+  ],
+  "joint_xyz": [
+   -0.026802,
+   0.519607,
+   -1.298675
+  ],
+  "joint_rpy": [
+   -3.141593,
+   -0.785398,
+   1.832609
+  ],
+  "source": "ZED X on the mast camera bracket; pose from its housing node (7.8 mm from the ECO-000333 frame in arm_a1_body)"
+ },
+ {
+  "name": "zedx_mast_bottom_right",
+  "kind": "zedx",
+  "parent": "arm_a1_body",
+  "xyz_cad": [
+   -0.4789,
+   0.1762,
+   1.2987
+  ],
+  "facing_cad": [
+   -0.029,
+   0.914,
+   -0.406
+  ],
+  "joint_xyz": [
+   -0.094444,
+   0.50147,
+   -1.298686
+  ],
+  "joint_rpy": [
+   -3.141593,
+   -0.417613,
+   2.943668
+  ],
+  "source": "ZED X on the mast camera bracket; pose from its housing node (7.8 mm from the ECO-000333 frame in arm_a1_body)"
+ },
+ {
+  "name": "zedx_mast_top_right",
+  "kind": "zedx",
+  "parent": "arm_a1_body",
+  "xyz_cad": [
+   -0.478,
+   0.1734,
+   1.3517
+  ],
+  "facing_cad": [
+   -0.142,
+   0.965,
+   0.219
+  ],
+  "joint_xyz": [
+   -0.091856,
+   0.500096,
+   -1.351706
+  ],
+  "joint_rpy": [
+   -3.141593,
+   0.2213,
+   2.829207
+  ],
+  "source": "ZED X on the mast camera bracket; pose from its housing node (1.3 mm from the ECO-000333 frame in arm_a1_body)"
+ },
+ {
+  "name": "zedx_mast_top_left",
+  "kind": "zedx",
+  "parent": "arm_a1_body",
+  "xyz_cad": [
+   -0.5361,
+   0.046,
+   1.3517
+  ],
+  "facing_cad": [
+   -0.822,
+   -0.525,
+   0.219
+  ],
+  "joint_xyz": [
+   0.043433,
+   0.536349,
+   -1.351706
+  ],
+  "joint_rpy": [
+   -3.141593,
+   0.2213,
+   0.836011
+  ],
+  "source": "ZED X on the mast camera bracket; pose from its housing node (1.4 mm from the ECO-000333 frame in arm_a1_body)"
+ }
+]

@@ -1,0 +1,233 @@
+[
+ {
+  "name": "frame_conveyor_rear_left",
+  "parent": "base",
+  "connector": "frame_conveyor_rear_left",
+  "owner": "SIDE PLATE, PFC ADAPTER, NO MOTOR SIDE, G2EP2 <2>",
+  "xyz_cad": [
+   -1.76827,
+   0.83717,
+   0.56283
+  ],
+  "joint_xyz": [
+   -1.768265,
+   0.83717,
+   0.562828
+  ],
+  "joint_rpy": [
+   0.0,
+   -0.087266,
+   0.139626
+  ]
+ },
+ {
+  "name": "frame_conveyor_rear_right",
+  "parent": "base",
+  "connector": "frame_conveyor_rear_right",
+  "owner": "SIDE PLATE, PFC ADAPTER, MOTOR SIDE, G2EP2 <1>",
+  "xyz_cad": [
+   -1.68336,
+   0.23306,
+   0.56283
+  ],
+  "joint_xyz": [
+   -1.683363,
+   0.233057,
+   0.562828
+  ],
+  "joint_rpy": [
+   0.0,
+   -0.087266,
+   0.139626
+  ]
+ },
+ {
+  "name": "mc_base_robot_g2ep2_origin",
+  "parent": "base",
+  "connector": "ORIGIN",
+  "owner": "BASE ROBOT, G2EP2 <1>",
+  "xyz_cad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_xyz": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_rpy": [
+   -0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "name": "mc_pt_frame_and_sensors_g2ep2_pt_assembly_origin",
+  "parent": "base",
+  "connector": "PT ASSEMBLY ORIGIN",
+  "owner": "PT FRAME AND SENSORS, G2EP2 <1>",
+  "xyz_cad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_xyz": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_rpy": [
+   -0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "name": "mc_frame_weldment_pfc_adapter_mate_connector_1",
+  "parent": "base",
+  "connector": "Mate connector 1",
+  "owner": "FRAME WELDMENT, PFC ADAPTER, G2EP2 <1>",
+  "xyz_cad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_xyz": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_rpy": [
+   0.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ {
+  "name": "mc_link_arm_kuka_kr_70_r2100_mate_connector_1",
+  "parent": "arm_a2_body",
+  "connector": "Mate connector 1",
+  "owner": "LINK ARM - KUKA KR 70 R2100 <1>",
+  "xyz_cad": [
+   -0.22898,
+   -0.11366,
+   1.425
+  ],
+  "joint_xyz": [
+   0.85,
+   -0.025003,
+   -0.207002
+  ],
+  "joint_rpy": [
+   -3.141593,
+   -1.3e-05,
+   -1.570796
+  ]
+ },
+ {
+  "name": "mc_conduit_bracket_dress_pack_mate_connector_1",
+  "parent": "arm_a2_body",
+  "connector": "Mate connector 1",
+  "owner": "CONDUIT BRACKET, DRESS PACK, A2 LINK ARM, G2EP1 <1>",
+  "xyz_cad": [
+   -0.14387,
+   -0.15329,
+   0.575
+  ],
+  "joint_xyz": [
+   0.0,
+   -2e-06,
+   -0.116502
+  ],
+  "joint_rpy": [
+   1.570786,
+   -1.570783,
+   1.570807
+  ]
+ },
+ {
+  "name": "mc_hose_mount_bracket_base_a2_internal_bottom_mate_connector_1",
+  "parent": "arm_a2_body",
+  "connector": "Mate connector 1",
+  "owner": "HOSE MOUNT BRACKET BASE, A2 INTERNAL BOTTOM, G2EP2 <1>",
+  "xyz_cad": [
+   -0.29005,
+   -0.15458,
+   0.78931
+  ],
+  "joint_xyz": [
+   0.214305,
+   0.025468,
+   -0.260455
+  ],
+  "joint_rpy": [
+   1.570796,
+   1.3e-05,
+   1.570796
+  ]
+ },
+ {
+  "name": "mc_bracket_fiducial_base_assembly_origin",
+  "parent": "base",
+  "connector": "ASSEMBLY ORIGIN",
+  "owner": "BRACKET, FIDUCIAL BASE, WITH PINS, G2EP2 <1>",
+  "xyz_cad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_xyz": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_rpy": [
+   -0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "name": "mc_baseplate_compressor_housing_mate_connector_1",
+  "parent": "base",
+  "connector": "Mate connector 1",
+  "owner": "BASEPLATE, COMPRESSOR HOUSING, G2EP2 <1>",
+  "xyz_cad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_xyz": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_rpy": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ {
+  "name": "mc_pt_frame_g2ep2_origin_pt_frame",
+  "parent": "base",
+  "connector": "origin PT frame",
+  "owner": "PT FRAME, G2EP2 <1>",
+  "xyz_cad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_xyz": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "joint_rpy": [
+   -0.0,
+   0.0,
+   -0.0
+  ]
+ }
+]
