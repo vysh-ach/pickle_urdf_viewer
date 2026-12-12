@@ -1,0 +1,4 @@
+# image texture resolved relative to this file
+newmtl checker
+Kd 1.0 1.0 1.0
+map_Kd -s 1 1 1 textures/checker.png

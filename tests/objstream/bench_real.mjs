@@ -20,6 +20,6 @@ let bad = 0; for (let i = 0; i < out.index.length; i++) if (out.index[i] >= nOut
 let nan = 0; for (const x of out.position) if (!Number.isFinite(x)) nan++;
 const mb = x => +(x / 1048576).toFixed(1);
 console.log(JSON.stringify({ file, file_mb: mb(statSync(file).size), chunk_mb: mb(chunk), ...out.stats,
-  materials: out.groups.map(g => g.name), has_normals: !!out.normal, mtllib: out.mtllib, warnings: out.warnings.length,
+  materials: out.groups.map(g => g.name), has_normals: !!out.normal, has_uv: !!out.uv, has_color: !!out.color, mtllib: out.mtllib, warnings: out.warnings.length,
   bad_indices: bad, non_finite: nan, parse_ms: Math.round(ms), rss_before_mb: mb(rssBefore), peak_rss_mb: mb(peakRss),
   peak_arraybuffers_mb: mb(peakAB) }, null, 1));

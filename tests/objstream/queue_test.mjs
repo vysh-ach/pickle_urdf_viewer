@@ -59,8 +59,21 @@ ok(MESH_SLOTS === 8 && meshQueue && typeof meshQueue.run === "function", "page q
   const s = html.indexOf("function parseMtl("), e = html.indexOf("\n}\n", s);
   const parseMtl = new Function(html.slice(s, e + 2) + "\nreturn parseMtl;")();
   const m = parseMtl("# c\r\nnewmtl Red_plastic\r\nKd 0.7674 0.0861 0.0861\r\nd 1.000\r\n\r\nnewmtl Glass pane\nKd 0.05 0.05 0.06\nd 0.4\nnewmtl Tr\n  kd 1 1 1\nTr 0.25\nnewmtl Bare\n");
-  ok(m.size === 4 && JSON.stringify(m.get("Red_plastic")) === JSON.stringify({ kd: [0.7674, 0.0861, 0.0861], d: 1 }), "parseMtl Kd and d with CRLF");
+  ok(m.size === 4 && JSON.stringify(m.get("Red_plastic")) === JSON.stringify({ kd: [0.7674, 0.0861, 0.0861], d: 1, map: null }), "parseMtl Kd and d with CRLF");
   ok(m.get("Glass pane").d === 0.4 && m.get("Tr").d === 0.75 && m.get("Tr").kd[0] === 1 && m.get("Bare").kd === null, "parseMtl names with spaces, Tr, lower-case kd, no Kd");
+  const t = parseMtl("newmtl a\nKd 1 1 1\nmap_Kd textures/checker.png\nnewmtl b\nmap_Kd -s 2 2 1 -o 0.5 -clamp on ..\\tex\\my wood.jpg\n" +
+    "newmtl c\nmap_kd -blendu off img.PNG\nmap_Ka other.png\nmap_d alpha.png\nnewmtl d\nmap_Kd -mm 0 1\nnewmtl e\nmap_Kd -o 1 -2.5\n");
+  ok(t.get("a").map === "textures/checker.png" && t.get("a").kd[0] === 1, "parseMtl map_Kd path");
+  ok(t.get("b").map === "../tex/my wood.jpg", "map_Kd options with 1-3 numbers dropped, backslashes and spaces kept as a path: " + t.get("b").map);
+  ok(t.get("c").map === "img.PNG", "lower-case map_kd; map_Ka and map_d ignored");
+  ok(t.get("d").map === "1" && t.get("e").map === "-2.5", "the last token is always kept as the path");
+}
+// joinPath: map_Kd paths are relative to the MTL's folder
+{
+  const s = html.indexOf("function joinPath("), e = html.indexOf("\n}\n", s);
+  const joinPath = new Function(html.slice(s, e + 2) + "\nreturn joinPath;")();
+  ok(joinPath("robot/meshes/", "tex/a.png") === "robot/meshes/tex/a.png" && joinPath("robot/meshes/", "../textures/./a.png") === "robot/textures/a.png"
+    && joinPath("", "a.png") === "a.png" && joinPath("m/", "../../x.png") === "x.png", "joinPath resolves . and .. against the MTL folder");
 }
 
 // static checks on the page: no 120 MB refusal, OBJ via the worker, hosted GLB path kept
@@ -71,6 +84,18 @@ ok(MESH_SLOTS === 8 && meshQueue && typeof meshQueue.run === "function", "page q
   ok(/new Worker\(absUrl\("lib\/obj-worker\.js"\), \{ type: "module" \}\)/.test(mod), "OBJ parsing uses the module worker");
   ok(/meshCache\.set\(key, meshQueue\.run\(/.test(mod), "dropped-file meshes go through the shared queue");
   ok(/gltf\.load\(absUrl\(path\), g => done\(shade\(g\.scene\)\)/.test(mod), "hosted glb/gltf still load with GLTFLoader");
+  ok(/if \(r\.color\) \{ m\.vertexColors = true; m\.color\.setRGB\(1, 1, 1\); \}/.test(mod) && /setAttribute\("color", new THREE\.BufferAttribute\(srgbToLinear\(r\.color\), 3\)\)/.test(mod),
+    "OBJ vertex colours become a color attribute with vertexColors on a white material");
+  ok(/setAttribute\("uv", new THREE\.BufferAttribute\(r\.uv, 2\)\)/.test(mod) && /t\.colorSpace = THREE\.SRGBColorSpace/.test(mod), "UVs and sRGB map_Kd textures");
+  ok(/URL\.revokeObjectURL\(url\)/.test(mod) && /fileTexCache = new WeakMap\(\)/.test(mod) && /m\?\.map\?\.dispose\(\)/.test(mod), "object URLs revoked, textures disposed on model switch");
+}
+// srgbToLinear matches three's sRGB transfer function
+{
+  const s = html.indexOf("function srgbToLinear("), e = html.indexOf("\n}\n", s);
+  const f = new Function(html.slice(s, e + 2) + "\nreturn srgbToLinear;")();
+  const ref = c => (c < 0.04045 ? c * 0.0773993808 : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4));
+  const a = f(Float32Array.from([0, 0.02, 0.3391, 0.5852, 1]));
+  ok(a[0] === 0 && a[4] === 1 && Math.abs(a[2] - ref(Math.fround(0.3391))) < 1e-7 && Math.abs(a[2] - 0.0938) < 1e-3, "srgbToLinear in place");
 }
 
 console.log(`queue: ${passes} passed, ${fails} failed`);

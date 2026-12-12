@@ -22,6 +22,24 @@ def test_parser_differential_and_failure_paths():
     assert "RESULT PASS" in r.stdout
 
 
+REAL_MESHES = Path("/home/vyshnav/Documents/EP2_pfc/pfc_t105_cad_arm/pfc_t105_cad_arm/meshes")
+
+
+def test_real_vertex_coloured_files_and_base_obj_counts():
+    if not (REAL_MESHES / "base.obj").exists():
+        pytest.skip("real t105 meshes not available")
+    r = run_node(D / "real_colour_check.mjs", REAL_MESHES, "--base")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "RESULT PASS" in r.stdout
+    assert "triangles=2171491" in r.stdout and "mismatches=0" in r.stdout
+
+
+def test_mtl_map_kd_option_parsing_and_path_join():
+    r = run_node(D / "mtl_inspect.mjs", ROOT / "index.html")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "RESULT PASS" in r.stdout
+
+
 def test_queue_and_worker_protocol():
     r = run_node(D / "queue_worker_test.mjs", ROOT / "index.html")
     assert r.returncode == 0, r.stdout + r.stderr

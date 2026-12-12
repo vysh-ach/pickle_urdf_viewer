@@ -264,34 +264,96 @@ function parseObj(source, onProgress) {   // source: File/Blob or URL; resolves 
     w.postMessage({ id, source });
   });
 }
-function parseMtl(text) {   // material name -> { kd: [r, g, b] (sRGB), d: opacity }
+function parseMtl(text) {   // material name -> { kd: [r, g, b] (sRGB), d: opacity, map: map_Kd image path or null }
+  const ARGS = { "-blendu": 1, "-blendv": 1, "-bm": 1, "-boost": 1, "-cc": 1, "-clamp": 1, "-imfchan": 1, "-texres": 1,
+    "-type": 1, "-mm": 2, "-o": 3, "-s": 3, "-t": 3 };   // map options and their argument counts (-o/-s/-t: 1 to 3)
+  const mapPath = t => {   // map_Kd [options] path; the last token is always kept as the path
+    let i = 0;
+    while (i < t.length - 1 && t[i][0] === "-") {
+      const n = ARGS[t[i++].toLowerCase()] || 0;
+      for (let j = 0; j < n && i < t.length - 1; j++) { if (j > 0 && n === 3 && !Number.isFinite(+t[i])) break; i++; }
+    }
+    return t.slice(i).join(" ").replace(/\\/g, "/") || null;
+  };
   const out = new Map(); let cur = null;
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim(), t = line.split(/\s+/), k = t[0].toLowerCase();
-    if (k === "newmtl") { cur = { kd: null, d: 1 }; out.set(line.slice(6).trim(), cur); }
+    if (k === "newmtl") { cur = { kd: null, d: 1, map: null }; out.set(line.slice(6).trim(), cur); }
     else if (!cur) continue;
     else if (k === "kd" && t.length >= 4) cur.kd = t.slice(1, 4).map(Number);
     else if (k === "d" && t.length >= 2) cur.d = +t[1];
     else if (k === "tr" && t.length >= 2) cur.d = 1 - +t[1];
+    else if (k === "map_kd" && t.length >= 2) cur.map = mapPath(t.slice(1));
   }
   return out;
 }
-function objMesh(r, mtl) {   // indexed geometry, one material per usemtl group (MTL Kd colour, else grey)
+function srgbToLinear(a) {   // in place; OBJ vertex colours are written in sRGB, three's working space is linear
+  for (let i = 0; i < a.length; i++) { const c = a[i]; a[i] = c < 0.04045 ? c * 0.0773993808 : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4); }
+  return a;
+}
+// Indexed geometry, one material per usemtl group. Colour: the OBJ's vertex colours if it has any (they win over Kd),
+// else MTL Kd, else grey. maps: map_Kd path -> loaded texture, applied only when the OBJ has UVs.
+// Returned inside a Group: urdf-loader replaces the material of a bare Mesh given to loadMeshCb's done() with the
+// URDF's default one, which would drop vertex colours, textures and Kd. (STL keeps the bare Mesh: it has no colours,
+// so the URDF <material> colour applies, as in phase 1.)
+function objMesh(r, mtl, maps) {
   if (!r.index.length) return new THREE.Group();
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(r.position, 3));
   g.setIndex(new THREE.BufferAttribute(r.index, 1));
   if (r.normal) g.setAttribute("normal", new THREE.BufferAttribute(r.normal, 3)); else g.computeVertexNormals();
+  if (r.uv) g.setAttribute("uv", new THREE.BufferAttribute(r.uv, 2));
+  if (r.color) g.setAttribute("color", new THREE.BufferAttribute(srgbToLinear(r.color), 3));
   const mats = r.groups.map((grp, i) => {
     g.addGroup(grp.start, grp.count, i);
-    const m = grey(), c = mtl?.get(grp.name);
-    if (c?.kd && c.kd.every(Number.isFinite)) m.color.setRGB(c.kd[0], c.kd[1], c.kd[2], THREE.SRGBColorSpace);
+    const m = grey(), c = mtl?.get(grp.name), tex = r.uv && c?.map ? maps?.get(c.map) : null;
+    if (r.color) { m.vertexColors = true; m.color.setRGB(1, 1, 1); }
+    else if (c?.kd && c.kd.every(Number.isFinite)) m.color.setRGB(c.kd[0], c.kd[1], c.kd[2], THREE.SRGBColorSpace);
+    else if (tex) m.color.setRGB(1, 1, 1);
+    if (tex) m.map = tex;
     if (c && c.d < 1) { m.transparent = true; m.opacity = c.d; }
     return m;
   });
-  return shade(new THREE.Mesh(g, mats.length === 1 ? mats[0] : mats));
+  const group = new THREE.Group(); group.add(new THREE.Mesh(g, mats.length === 1 ? mats[0] : mats));
+  return shade(group);
 }
-// label names the file in the status line; readMtl(mtllibNames) resolves to the MTL text or null.
+// ---------------------------------------------------------------- MTL textures
+// map_Kd images are resolved relative to the MTL: among the opened files (findFile) or as a URL next to a hosted MTL.
+// Object URLs of dropped images are revoked as soon as the image is decoded; textures are disposed with the model.
+const texLoader = new THREE.TextureLoader(), urlTexCache = new Map();
+const fileTexCache = new WeakMap();   // opened image File -> Promise<texture>; entries go with the opened files
+function textureFrom(url) {   // flipY stays true: OBJ v runs up from the bottom of the image
+  return texLoader.loadAsync(url).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
+}
+function joinPath(dir, rel) {   // "a/b/" + "../c.png" -> "a/c.png"
+  const out = [];
+  for (const s of (dir + rel).split("/")) { if (s === "..") out.pop(); else if (s !== "." && s !== "") out.push(s); }
+  return out.join("/");
+}
+function fileTexture(path) {
+  let k = null; try { k = findFile(path); } catch (e) {}
+  if (!k) return Promise.reject(new Error("missing " + path));
+  const f = files.get(k);
+  if (!fileTexCache.has(f)) {
+    const url = URL.createObjectURL(f);
+    fileTexCache.set(f, textureFrom(url).finally(() => URL.revokeObjectURL(url)));
+  }
+  return fileTexCache.get(f);
+}
+function urlTexture(url) {
+  if (!urlTexCache.has(url)) urlTexCache.set(url, textureFrom(url).catch(e => { urlTexCache.delete(url); throw e; }));
+  return urlTexCache.get(url);
+}
+async function mtlTextures(r, mtl, image, label) {   // map_Kd path -> texture, for the materials this OBJ uses
+  const out = new Map(), paths = new Set(r.groups.map(g => mtl.get(g.name)?.map).filter(Boolean));
+  await Promise.all([...paths].map(async p => {
+    try { out.set(p, await image(p)); }
+    catch (e) { console.warn(`${label}: texture ${p} not loaded (${(e && e.message) || "image error"}); keeping the MTL colour`); }
+  }));
+  return out;
+}
+// label names the file in the status line; readMtl(mtllibNames) resolves to null or { text, image(map_Kd path) },
+// where image resolves the path relative to that MTL and returns a Promise of a texture.
 async function objFromSource(source, label, readMtl) {
   const name = label.split("/").pop(), token = {};
   const progress = (done, total) => {
@@ -305,9 +367,12 @@ async function objFromSource(source, label, readMtl) {
   try { r = await parseObj(source, progress); }
   finally { if (meshProgress.delete(token)) meshStatus(); }
   if (r.warnings.length) console.warn(`${label}: ${r.stats.skippedFaces} faces skipped`, r.warnings);
-  let mtl = null;
-  try { const t = await readMtl(r.mtllib); if (t != null) mtl = parseMtl(t); } catch (e) { console.warn(label, "MTL not loaded", e); }
-  return objMesh(r, mtl);
+  let mtl = null, maps = null;
+  try {
+    const src = await readMtl(r.mtllib);
+    if (src) { mtl = parseMtl(src.text); if (r.uv) maps = await mtlTextures(r, mtl, src.image, label); }
+  } catch (e) { console.warn(label, "MTL not loaded", e); }
+  return objMesh(r, mtl, maps);
 }
 
 let meshCache = new Map();
@@ -324,7 +389,9 @@ async function parseFileMesh(key) {
     return objFromSource(f, key, async names => {
       for (const n of [...names.map(x => dir + x), key.replace(/\.obj$/i, ".mtl")]) {
         let k = null; try { k = findFile(n); } catch (e) {}
-        if (k) return files.get(k).text();
+        if (!k) continue;
+        const mdir = k.slice(0, k.lastIndexOf("/") + 1);
+        return { text: await files.get(k).text(), image: p => fileTexture(joinPath(mdir, p)) };
       }
       return null;
     });
@@ -349,7 +416,10 @@ function meshFromUrl(path, done) {   // hosted meshes: glb/gltf as before, obj t
   const url = absUrl(path);
   if (!urlObjCache.has(url)) urlObjCache.set(url, meshQueue.run(() => objFromSource(url, path, async names => {
     for (const n of names.length ? names : [path.split("/").pop().replace(/\.obj$/i, ".mtl")]) {
-      try { const r = await fetch(new URL(n, url)); if (r.ok) return await r.text(); } catch (e) {}
+      try {
+        const u = new URL(n, url), r = await fetch(u);
+        if (r.ok) return { text: await r.text(), image: p => urlTexture(new URL(p, u).href) };
+      } catch (e) {}
     }
     return null;
   })));
@@ -357,7 +427,11 @@ function meshFromUrl(path, done) {   // hosted meshes: glb/gltf as before, obj t
 }
 
 async function loadURDF(text, fromFiles, label) {
-  if (robot) { scene.remove(robot); robot.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); robot = null; }
+  if (robot) {
+    scene.remove(robot);
+    robot.traverse(o => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach(m => m?.map?.dispose()); } });
+    robot = null;
+  }
   if (axesGroup) { scene.remove(axesGroup); axesGroup = null; }
   clearTF(); clearSensors(); stopDemo();
   const loader = new URDFLoader(new THREE.LoadingManager());

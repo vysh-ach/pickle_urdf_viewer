@@ -3,9 +3,15 @@ Not collected by pytest. Opens a WebGL context, so run it only under the GPU loc
 
     tools/handoff/gpu_lock.sh timeout 600 /home/vyshnav/.venvs/urdf-viewer/bin/python tests/drop_gputest.py [DIR]
 
-DIR defaults to $DROP_DIR. The folder is read by the browser only; nothing is uploaded anywhere.
+DIR defaults to $DROP_DIR, else the fixture tests/fixtures/textured. The folder is read by the browser only;
+nothing is uploaded anywhere.
 Checks: the dropped model replaces the bundled one, every mesh loads (status shows "links · joints",
-not "could not be loaded"), no page errors, and reports load time, triangle count and JS heap.
+not "could not be loaded"), no page errors, and reports load time, triangle count, JS heap and the number of
+visual meshes with vertex colours and with a loaded image texture.
+On the fixture it also asserts: link "base" (checker_box.obj, vt + MTL map_Kd) has UVs and a material whose `map`
+image has loaded; link "top" (vcolour_box.obj) has `vertexColors` true and a `color` attribute.
+Optional: MIN_VERTEX_COLOURED=N fails when fewer than N visual meshes have vertex colours (raw pfc_t105_cad_arm: 8);
+SCREENSHOT=path.png saves the viewport after loading.
 Exits non-zero on failure. The http.server it starts is always stopped.
 """
 
@@ -21,6 +27,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parents[1]
+FIXTURE = REPO / "tests" / "fixtures" / "textured"
 TIMEOUT_MS = int(float(os.environ.get("LOAD_TIMEOUT_S", "300")) * 1000)
 
 DEFAULT_LOADED_JS = """() => document.getElementById('load-default').getAttribute('aria-pressed') === 'true'
@@ -33,6 +40,33 @@ STATS_JS = """() => { let tris = 0, meshes = 0;
   return { status: document.getElementById('status').textContent, meshes, triangles: Math.round(tris),
            links: Object.keys(window.__viewer.robot.links).length,
            heap_mb: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null }; }"""
+# Visual meshes only (collision copies are restyled orange without colours or maps), summarised per URDF link.
+COLOURS_JS = """() => { const out = { vertex_coloured: 0, textured: 0, links: {} };
+  window.__viewer.robot.traverse(o => {
+    if (!o.isMesh) return;
+    let p = o; while (p && !p.isURDFCollider) p = p.parent; if (p) return;
+    const mats = [].concat(o.material).filter(Boolean), attrs = o.geometry.attributes;
+    const vc = mats.some(m => m.vertexColors) && !!attrs.color;
+    const tx = mats.some(m => m.map && m.map.image && (m.map.image.width || 0) > 0);
+    if (vc) out.vertex_coloured++; if (tx) out.textured++;
+    let L = o.parent; while (L && !L.isURDFLink) L = L.parent; if (!L) return;
+    const e = out.links[L.urdfName || L.name] ||= { meshes: 0, vertex_colors: false, color_attr: false, uv: false, map_loaded: false };
+    e.meshes++; e.vertex_colors ||= mats.some(m => m.vertexColors); e.color_attr ||= !!attrs.color;
+    e.uv ||= !!attrs.uv; e.map_loaded ||= tx;
+  });
+  return out; }"""
+
+
+def fixture_failures(colours):
+    links, bad = colours["links"], []
+    base, top = links.get("base") or {}, links.get("top") or {}
+    if not (base.get("uv") and base.get("map_loaded")):
+        bad.append(f"fixture: base (checker_box.obj) has no loaded map_Kd texture: {base}")
+    if base.get("vertex_colors"):
+        bad.append("fixture: base has vertexColors but its OBJ has no vertex colours")
+    if not (top.get("vertex_colors") and top.get("color_attr")):
+        bad.append(f"fixture: top (vcolour_box.obj) lacks vertexColors or a color attribute: {top}")
+    return bad
 
 
 def free_port():
@@ -42,7 +76,7 @@ def free_port():
 
 
 def main() -> int:
-    folder = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("DROP_DIR", ""))
+    folder = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("DROP_DIR") or FIXTURE)
     urdfs = sorted(folder.glob("*.urdf")) if folder.is_dir() else []
     if not urdfs:
         print(f"FAIL: no .urdf in {folder!s}")
@@ -76,9 +110,21 @@ def main() -> int:
             stats = page.evaluate(STATS_JS)
             stats["load_s"] = round(time.time() - t0, 2)
             stats["folder"] = str(folder)
+            colours = page.evaluate(COLOURS_JS)
+            stats["vertex_coloured_meshes"] = colours["vertex_coloured"]
+            stats["textured_meshes"] = colours["textured"]
             print(json.dumps(stats, indent=1))
             if "could not be loaded" in stats["status"] or "links" not in stats["status"]:
                 failures.append(f"status: {stats['status']}")
+            if folder.resolve() == FIXTURE.resolve():
+                print(json.dumps(colours["links"], indent=1))
+                failures += fixture_failures(colours)
+            need = int(os.environ.get("MIN_VERTEX_COLOURED", "0"))
+            if colours["vertex_coloured"] < need:
+                failures.append(f"{colours['vertex_coloured']} vertex-coloured meshes, expected at least {need}")
+            if os.environ.get("SCREENSHOT"):
+                page.locator("#view canvas").screenshot(path=os.environ["SCREENSHOT"])
+                print("screenshot:", os.environ["SCREENSHOT"])
             browser.close()
     finally:
         srv.terminate()
