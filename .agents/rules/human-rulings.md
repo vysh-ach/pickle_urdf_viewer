@@ -27,3 +27,8 @@ edited; a later ruling supersedes an earlier one by number.
 - Whether Firefox must be tested by automation (Playwright's Firefox is a separate download) or by hand.
 - Whether collision GLBs get Draco/meshopt compression (plan: optional).
 
+
+7. **2026-12-12: t105 is the default model.** "pfc_t105_cad_arm.urdf - make this as default, remove
+   pex3b". The hosted model becomes pfc_t105_cad_arm (source
+   `/home/vyshnav/Documents/EP2_pfc/pfc_t105_cad_arm/pfc_t105_cad_arm/`); pfc_exp3b is removed from the
+   repo. Converted at full detail (no decimation; the user asked to host the full mesh, 2026-12-11).
