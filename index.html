@@ -138,8 +138,6 @@ window.__viewerStarted = false;
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
-import { MTLLoader } from "three/examples/jsm/loaders/MTLLoader.js";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { ColladaLoader } from "three/examples/jsm/loaders/ColladaLoader.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -200,6 +198,118 @@ function findFile(path) {
   const base = clean.split("/").pop().toLowerCase();
   return keys.find(k => k.split("/").pop().toLowerCase() === base) || null;
 }
+// ---------------------------------------------------------------- mesh queue
+// Every mesh read/parse from the user's files and every hosted OBJ goes through one shared queue, so a folder
+// with 1000+ meshes is read MESH_SLOTS files at a time instead of all at once. A failed task is retried once,
+// queued again behind the others; task(attempt) gets 0, then 1.
+const MESH_SLOTS = 8;
+function createLimiter(limit) {
+  const queue = []; let head = 0, active = 0;
+  function next() {
+    while (active < limit && head < queue.length) {
+      const job = queue[head]; queue[head++] = undefined; active++;
+      Promise.resolve().then(() => job.task(job.attempt++))
+        .then(job.resolve, err => { if (job.attempt <= job.retries) queue.push(job); else job.reject(err); })
+        .finally(() => { active--; next(); });
+    }
+    if (head === queue.length) { queue.length = 0; head = 0; }
+  }
+  return {
+    run(task, retries = 1) { return new Promise((resolve, reject) => { queue.push({ task, retries, attempt: 0, resolve, reject }); next(); }); },
+    get active() { return active; }, get pending() { return queue.length - head; },
+  };
+}
+const meshQueue = createLimiter(MESH_SLOTS);
+
+// ---------------------------------------------------------------- OBJ: streamed through lib/obj-worker.js
+// The worker parses bytes as they arrive (lib/objstream.js) and hands back typed arrays, so a 200 MB OBJ never
+// exists as one JS string. Files over OBJ_BIG show their progress in the status line; over OBJ_WARN it turns amber.
+const OBJ_BIG = 20e6, OBJ_WARN = 500e6;
+const objIdle = [], meshProgress = new Map(), meshCount = { n: 0, total: 0 };
+let objJobs = 0, objWorkerOk = typeof Worker !== "undefined";
+function meshStatus() {
+  const busy = [...meshProgress.values()];
+  status(`Loading meshes ${meshCount.n}/${meshCount.total}` + busy.slice(0, 3).map(b => " · " + b.text).join("") + (busy.length > 3 ? " · ..." : ""));
+  if (busy.some(b => b.warn)) $("status").style.color = "var(--warn)";
+}
+async function parseObjHere(source, onProgress) {   // fallback when module workers cannot start
+  const { parseObjStream } = await import(absUrl("lib/objstream.js"));
+  if (typeof source !== "string") return parseObjStream(source.stream(), source.size, onProgress);
+  const r = await fetch(source); if (!r.ok) throw new Error(`${r.status} for ${source}`);
+  return parseObjStream(r.body, +(r.headers.get("content-length") || 0), onProgress);
+}
+function parseObj(source, onProgress) {   // source: File/Blob or URL; resolves to the lib/objstream.js output
+  if (!objWorkerOk) return parseObjHere(source, onProgress);
+  let w = objIdle.pop();
+  if (!w) {
+    try { w = new Worker(absUrl("lib/obj-worker.js"), { type: "module" }); w.ready = false; }
+    catch (e) { objWorkerOk = false; return parseObjHere(source, onProgress); }
+  }
+  const id = ++objJobs;
+  return new Promise((resolve, reject) => {
+    const settle = () => { w.onmessage = w.onerror = null; };
+    w.onmessage = ev => {
+      const d = ev.data;
+      if (d.type === "ready") { w.ready = true; return; }
+      if (d.id !== id) return;
+      if (d.type === "progress") { onProgress?.(d.done, d.total); return; }
+      settle(); objIdle.push(w);
+      if (d.type === "result") resolve(d.result); else reject(new Error(d.message));
+    };
+    w.onerror = ev => {
+      ev.preventDefault(); settle(); w.terminate();
+      if (!w.ready) { objWorkerOk = false; parseObjHere(source, onProgress).then(resolve, reject); }   // worker script did not load
+      else reject(new Error("the OBJ worker stopped" + (ev.message ? ": " + ev.message : "")));
+    };
+    w.postMessage({ id, source });
+  });
+}
+function parseMtl(text) {   // material name -> { kd: [r, g, b] (sRGB), d: opacity }
+  const out = new Map(); let cur = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim(), t = line.split(/\s+/), k = t[0].toLowerCase();
+    if (k === "newmtl") { cur = { kd: null, d: 1 }; out.set(line.slice(6).trim(), cur); }
+    else if (!cur) continue;
+    else if (k === "kd" && t.length >= 4) cur.kd = t.slice(1, 4).map(Number);
+    else if (k === "d" && t.length >= 2) cur.d = +t[1];
+    else if (k === "tr" && t.length >= 2) cur.d = 1 - +t[1];
+  }
+  return out;
+}
+function objMesh(r, mtl) {   // indexed geometry, one material per usemtl group (MTL Kd colour, else grey)
+  if (!r.index.length) return new THREE.Group();
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(r.position, 3));
+  g.setIndex(new THREE.BufferAttribute(r.index, 1));
+  if (r.normal) g.setAttribute("normal", new THREE.BufferAttribute(r.normal, 3)); else g.computeVertexNormals();
+  const mats = r.groups.map((grp, i) => {
+    g.addGroup(grp.start, grp.count, i);
+    const m = grey(), c = mtl?.get(grp.name);
+    if (c?.kd && c.kd.every(Number.isFinite)) m.color.setRGB(c.kd[0], c.kd[1], c.kd[2], THREE.SRGBColorSpace);
+    if (c && c.d < 1) { m.transparent = true; m.opacity = c.d; }
+    return m;
+  });
+  return shade(new THREE.Mesh(g, mats.length === 1 ? mats[0] : mats));
+}
+// label names the file in the status line; readMtl(mtllibNames) resolves to the MTL text or null.
+async function objFromSource(source, label, readMtl) {
+  const name = label.split("/").pop(), token = {};
+  const progress = (done, total) => {
+    if (total <= OBJ_BIG) return;
+    const warn = total > OBJ_WARN, mb = x => (x / 1e6).toFixed(0);
+    meshProgress.set(token, { warn, text: `${name} ${mb(done)}/${mb(total)} MB` + (warn ? " (very large OBJ, this can take a while)" : "") });
+    meshStatus();
+  };
+  if (typeof source !== "string") progress(0, source.size);
+  let r;
+  try { r = await parseObj(source, progress); }
+  finally { if (meshProgress.delete(token)) meshStatus(); }
+  if (r.warnings.length) console.warn(`${label}: ${r.stats.skippedFaces} faces skipped`, r.warnings);
+  let mtl = null;
+  try { const t = await readMtl(r.mtllib); if (t != null) mtl = parseMtl(t); } catch (e) { console.warn(label, "MTL not loaded", e); }
+  return objMesh(r, mtl);
+}
+
 let meshCache = new Map();
 async function parseFileMesh(key) {
   const f = files.get(key), ext = key.split(".").pop().toLowerCase();
@@ -210,13 +320,14 @@ async function parseFileMesh(key) {
   } else if (ext === "dae") {
     return shade(dae.parse(await f.text(), "").scene);
   } else if (ext === "obj") {
-    if (f.size > 120e6) throw new Error(`${key} is ${(f.size / 1e6).toFixed(0)} MB of OBJ text, too large for a browser tab (convert it with tools/convert_urdf.py)`);
-    const ol = new OBJLoader(); const mtlKey = findFile(key.replace(/\.obj$/i, ".mtl"));
-    if (mtlKey) { const m = new MTLLoader().parse(await files.get(mtlKey).text(), ""); m.preload(); ol.setMaterials(m); }
-    const o = ol.parse(await f.text());
-    if (!mtlKey) o.traverse(x => { if (!x.isMesh) return;
-      const vc = !!x.geometry.attributes.color; x.material = grey(); if (vc) { x.material.color.set(0xffffff); x.material.vertexColors = true; } });
-    return shade(o);
+    const dir = key.slice(0, key.lastIndexOf("/") + 1);
+    return objFromSource(f, key, async names => {
+      for (const n of [...names.map(x => dir + x), key.replace(/\.obj$/i, ".mtl")]) {
+        let k = null; try { k = findFile(n); } catch (e) {}
+        if (k) return files.get(k).text();
+      }
+      return null;
+    });
   }
   throw new Error("unsupported mesh type " + ext);
 }
@@ -228,11 +339,21 @@ function cloneMesh(o) {   // shared geometry, own materials (collision styling m
 async function meshFromFiles(path, done) {
   const key = findFile(path);
   if (!key) { done(null, new Error("missing " + path)); return; }
-  if (!meshCache.has(key)) meshCache.set(key, parseFileMesh(key));
+  if (!meshCache.has(key)) meshCache.set(key, meshQueue.run(() => parseFileMesh(key)));
   try { done(cloneMesh(await meshCache.get(key))); } catch (e) { done(null, e); }
 }
-function meshFromUrl(path, done) {
-  gltf.load(absUrl(path), g => done(shade(g.scene)), undefined, e => done(null, new Error("could not fetch " + path)));
+const urlObjCache = new Map();
+function meshFromUrl(path, done) {   // hosted meshes: glb/gltf as before, obj through the worker
+  const ext = path.split(/[?#]/)[0].split(".").pop().toLowerCase();
+  if (ext !== "obj") { gltf.load(absUrl(path), g => done(shade(g.scene)), undefined, e => done(null, new Error("could not fetch " + path))); return; }
+  const url = absUrl(path);
+  if (!urlObjCache.has(url)) urlObjCache.set(url, meshQueue.run(() => objFromSource(url, path, async names => {
+    for (const n of names.length ? names : [path.split("/").pop().replace(/\.obj$/i, ".mtl")]) {
+      try { const r = await fetch(new URL(n, url)); if (r.ok) return await r.text(); } catch (e) {}
+    }
+    return null;
+  })));
+  urlObjCache.get(url).then(o => done(cloneMesh(o)), e => { urlObjCache.delete(url); done(null, e); });
 }
 
 async function loadURDF(text, fromFiles, label) {
@@ -244,12 +365,13 @@ async function loadURDF(text, fromFiles, label) {
   loader.packages = pkg => "package://" + pkg;
   let n = 0, total = 0, parsed = false, finish;
   const allLoaded = new Promise(res => { finish = res; });
-  const missing = [], tooBig = [];
+  const missing = [], failed = [];
+  meshProgress.clear();
   loader.loadMeshCb = (path, mgr, done) => {
-    total++; status(`Loading meshes ${n}/${total}`);
+    total++; meshCount.n = n; meshCount.total = total; meshStatus();
     const fin = (obj, err) => {
-      n++; status(`Loading meshes ${n}/${total}`);
-      if (err) { console.warn(err); missing.push(path); if (/too large/.test(err.message || "")) tooBig.push(err.message); }
+      n++; meshCount.n = n; meshCount.total = total; meshStatus();
+      if (err) { console.warn(err); missing.push(path); if (!/^(missing|could not fetch) /.test(err.message || "")) failed.push(`${path}: ${err.message}`); }
       done(obj || new THREE.Group());
       if (parsed && n === total) finish();
     };
@@ -261,8 +383,8 @@ async function loadURDF(text, fromFiles, label) {
   if (missing.length) {
     const list = missing.slice(0, 5).join(", ") + (missing.length > 5 ? ", ..." : "");
     let msg = `${missing.length} of ${total} meshes could not be loaded: ${list}.`;
-    if (fromFiles && missing.length - tooBig.length > total / 2) msg = `Most meshes were not in what you opened (${list}). Open the folder or the .zip that holds the URDF and its meshes/ folder, not the .urdf alone.`;
-    if (tooBig.length) msg += ` ${tooBig[0]}.`;
+    if (fromFiles && missing.length - failed.length > total / 2) msg = `Most meshes were not in what you opened (${list}). Open the folder or the .zip that holds the URDF and its meshes/ folder, not the .urdf alone.`;
+    if (failed.length) msg += ` ${failed[0]}.`;
     setTimeout(() => status(msg), 50);
   }
   robot = r; scene.add(robot);

@@ -1,0 +1,42 @@
+"""Validator-written headless checks for lib/objstream.js, lib/obj-worker.js and the index.html mesh queue (node only)."""
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+NODE = shutil.which("node") or ("/home/vyshnav/.nodenv/shims/node" if Path("/home/vyshnav/.nodenv/shims/node").exists() else None)
+D = ROOT / "tests" / "objstream_validate"
+
+
+def run_node(*args):
+    if NODE is None:
+        pytest.skip("node not available")
+    return subprocess.run([NODE, *map(str, args)], check=False, capture_output=True, text=True, timeout=300, cwd=ROOT)
+
+
+def test_parser_differential_and_failure_paths():
+    r = run_node(D / "diff_test.mjs")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "RESULT PASS" in r.stdout
+
+
+def test_queue_and_worker_protocol():
+    r = run_node(D / "queue_worker_test.mjs", ROOT / "index.html")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "RESULT PASS" in r.stdout
+
+
+def test_hosted_glb_path_and_sensors_unchanged_vs_phase1():
+    base = Path("/home/vyshnav/pickle_urdf_viewer/index.html")
+    if not base.exists():
+        pytest.skip("phase-1 index.html not available")
+    old = base.read_text(encoding="utf-8")
+    new = (ROOT / "index.html").read_text(encoding="utf-8")
+    mark = "// ---------------------------------------------------------------- panels"
+    assert old[old.index(mark):] == new[new.index(mark):]   # panels, TF, sensors, user files, bundled model, loop
+    pre = "// ---------------------------------------------------------------- scene"
+    assert old[old.index(pre):old.index("// ---------------------------------------------------------------- mesh loading")] == new[new.index(pre):new.index("// ---------------------------------------------------------------- mesh loading")]
+    glb = 'gltf.load(absUrl(path), g => done(shade(g.scene)), undefined, e => done(null, new Error("could not fetch " + path)))'
+    assert glb in old and glb in new
