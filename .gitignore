@@ -1,0 +1,17 @@
+# Raw CAD meshes (too big for GitHub / Pages; keep them outside the repo)
+*.obj
+*.mtl
+!tests/**/*.obj
+!tests/**/*.mtl
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Agent handoffs
+handoffs/
+
+.DS_Store
