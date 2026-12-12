@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Run handoff_tool.py with the pinned RFC 8785 canonicalizer (never system python without it).
+set -euo pipefail
+# Test re-runs must see the caller's PATH, not uv's ephemeral interpreter.
+export HT_CALLER_PATH="$PATH"
+export HT_CALLER_VIRTUAL_ENV="${VIRTUAL_ENV:-}"
+exec uv run --quiet --no-project --with 'rfc8785==0.1.4' python "$(dirname "$(readlink -f "$0")")/handoff_tool.py" "$@"

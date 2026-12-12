@@ -1,0 +1,102 @@
+{
+  "profile": "urdf_viewer_profile",
+  "orchestrator": {
+    "role": "planner + coordinator",
+    "where": "main Claude Code session started in /home/vyshnav/pickle_urdf_viewer, invoked via /urdf_viewer_profile",
+    "model": "session model",
+    "max_concurrent_coders": 4,
+    "max_concurrent_validators": 1,
+    "max_concurrent_runners": 1
+  },
+  "coder": {
+    "profile": ".claude/agents/coder.md",
+    "model": "opus",
+    "effort": "medium",
+    "may_spawn_agents": false
+  },
+  "validator": {
+    "profile": ".claude/agents/validator.md",
+    "model": "sonnet",
+    "effort": "medium",
+    "may_spawn_agents": false
+  },
+  "runner": {
+    "profile": ".claude/agents/runner.md",
+    "model": "sonnet",
+    "effort": "low",
+    "may_spawn_agents": false
+  },
+  "commits": "workers never commit; the orchestrator commits and pushes at phase close as the user's own git identity (vysh-ach), one-line messages, no Claude co-author or session trailers (rulings 3-4)",
+  "roots": {
+    "git_root": "/home/vyshnav/pickle_urdf_viewer",
+    "effort_root": "/home/vyshnav/pickle_urdf_viewer",
+    "branch": "main",
+    "path_convention": "brief allowed paths, handoff changes and plan-pack artifacts are repo-root-relative"
+  },
+  "interpreters": {
+    "test": "/home/vyshnav/.venvs/urdf-viewer/bin/python",
+    "gpu": "/home/vyshnav/.venvs/urdf-viewer/bin/python"
+  },
+  "interpreter_notes": {
+    "test": "uv venv (python 3.12): pytest ruff numpy scipy trimesh fast_simplification playwright; dedicated to this repo",
+    "gpu": "same venv; headless/windowed browser runs use playwright with the system Chrome (channel='chrome'), always under tools/handoff/gpu_lock.sh"
+  },
+  "gates": {
+    "suite": "/home/vyshnav/.venvs/urdf-viewer/bin/python -m pytest tests -q",
+    "lint": "/home/vyshnav/.venvs/urdf-viewer/bin/python -m ruff check tools tests --no-fix",
+    "stop_hook": [
+      {
+        "name": "headless suite",
+        "cmd": [
+          "/home/vyshnav/.venvs/urdf-viewer/bin/python",
+          "-m",
+          "pytest",
+          "tests",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ]
+      }
+    ]
+  },
+  "gate_notes": {
+    "suite": "run from the repo root; *_gputest.py files are not collected",
+    "lint": "run from the repo root",
+    "stop_hook": "run by .claude/hooks/stop_gate.py when tracked code changed"
+  },
+  "paths": {
+    "handoffs": "/home/vyshnav/pickle_urdf_viewer/handoffs",
+    "changelog": "/home/vyshnav/changelog/pickle_urdf_viewer",
+    "worklogs": "/home/vyshnav/changelog/pickle_urdf_viewer/worklogs",
+    "sessions": "/home/vyshnav/changelog/pickle_urdf_viewer/sessions",
+    "commit_proposals": "/home/vyshnav/changelog/pickle_urdf_viewer/commit-proposals",
+    "gpu_lock": "/home/vyshnav/changelog/.gpu.lock",
+    "worktrees": "/home/vyshnav/wt-uv/<task_id> (not /tmp: a reboot wipes /tmp and has lost an attempt before)"
+  },
+  "requirements_refs": [
+    "/home/vyshnav/Downloads/plan-for-host.md (the hosting plan; copied to plans/plan-for-host.md)",
+    "README.md",
+    "/home/vyshnav/pickle/research/digitaltwin/.agents/PROTOCOL.md (source protocol)"
+  ],
+  "irreversible_operations": [
+    "git push (approved per phase close by ruling 3; force-push never)",
+    "enabling or changing GitHub Pages / hosting (needs the user's approval, ruling 5)",
+    "large external downloads",
+    "installing packages into a shared venv"
+  ],
+  "gpu_host": {
+    "name": "vyshnav-ubu (local)",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "shared_with": [
+      "digitaltwin effort",
+      "isaacsim effort",
+      "Unity editor",
+      "lidar_perception"
+    ],
+    "display": {
+      "DISPLAY": ":1",
+      "session": "x11",
+      "note": "windowed runs need this real display; check it before each run"
+    }
+  }
+}
