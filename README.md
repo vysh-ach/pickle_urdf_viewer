@@ -19,6 +19,10 @@ Live URL (after GitHub Pages is enabled): https://vysh-ach.github.io/pickle_urdf
   Sensors (markers from `model/sensors.json`), Wireframe, Grid, Fit view.
 - Drag and drop (or the **Open URDF or .zip** picker) to view another URDF folder or `.zip`.
   Meshes can be GLB, glTF, OBJ (with MTL), STL or DAE. Files stay in the browser.
+  Raw CAD OBJ exports load directly, including multi-hundred-MB files: OBJ is parsed as a byte
+  stream in a Web Worker (`lib/objstream.js`, `lib/obj-worker.js`), never as one big string, and
+  at most 8 mesh files are read at once. A raw 1,361-mesh CAD folder (272 MB of OBJ, 4.7M
+  triangles) opens in about 7 s in Chrome (`tests/drop_gputest.py`).
 
 ## Run locally
 
@@ -68,10 +72,10 @@ link or mesh names change.
 
 ### Why the raw meshes are not in the repo
 
-The raw CAD export does not work on the web: `meshes/base.obj` alone is 205 MB (2.29M
-triangles), which a browser tab cannot parse as text without hanging or running out of
-memory. GitHub also rejects files over 100 MB, and GitHub Pages does not serve Git LFS
-content. So keep the original URDF and OBJ meshes elsewhere (the CAD export is the source of
+The viewer can open a raw CAD export that you drop onto the page, but hosting one is a
+different matter: `meshes/base.obj` alone is about 200 MB, GitHub rejects files over 100 MB,
+and GitHub Pages does not serve Git LFS content. The converted GLB is also several times
+smaller and faster to download. So keep the original URDF and OBJ meshes elsewhere (the CAD export is the source of
 truth) and re-run the converter when the CAD changes. `.gitignore` excludes `*.obj` and
 `*.mtl` (except test fixtures under `tests/`).
 
