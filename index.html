@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pickle URDF Viewer</title>
-<meta name="description" content="Static three.js URDF viewer for the pfc_exp3b robot: GLB visuals, merged collision meshes, joint sliders, TF frames and sensor markers.">
+<meta name="description" content="Static three.js URDF viewer for the pfc_t105_cad_arm robot: GLB visuals, merged collision meshes, joint sliders, TF frames and sensor markers.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
 <style>
 :root{
@@ -60,7 +60,7 @@ canvas{display:block;width:100%;height:100%}
     <div class="btns">
       <label class="filebtn" title="Pick a .zip, or a .urdf together with its mesh files">Open URDF or .zip<input type="file" id="fileinput" multiple accept=".zip,.urdf,.xml,.obj,.mtl,.stl,.dae,.glb,.gltf,.bin,.png,.jpg"></label>
       <label class="filebtn" title="Pick the folder that holds the .urdf and meshes/">Open folder<input type="file" id="dirinput" webkitdirectory multiple></label>
-      <button id="load-default" aria-pressed="false">pfc_exp3b</button>
+      <button id="load-default" aria-pressed="false">pfc_t105_cad_arm</button>
     </div>
   </header>
   <aside>
@@ -140,14 +140,13 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { ColladaLoader } from "three/examples/jsm/loaders/ColladaLoader.js";
-import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import URDFLoader from "urdf-loader";
 
 window.__viewerStarted = true;
 const $ = id => document.getElementById(id);
 const status = t => { $("status").textContent = t; $("status").style.color = ""; };
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const MODEL_DIR = "model/", MODEL_URDF = "pfc_exp3b.urdf";
+const MODEL_DIR = "model/", MODEL_URDF = "pfc_t105_cad_arm.urdf";
 const LOAD_COLLISION = new URLSearchParams(location.search).get("collision") !== "0";
 const absUrl = p => new URL(p, document.baseURI).href;
 
@@ -183,7 +182,6 @@ const grey = () => new THREE.MeshStandardMaterial({ color: 0xb8bec8, metalness: 
 function shade(obj) {
   obj.traverse(m => {
     if (!m.isMesh) return;
-    if (!m.geometry.attributes.normal) m.geometry = toCreasedNormals(m.geometry, Math.PI / 6);
     const mats = Array.isArray(m.material) ? m.material : [m.material];
     mats.forEach(x => { if (x) { x.side = THREE.DoubleSide; x.flatShading = false; } });
   });
@@ -239,11 +237,16 @@ async function parseObjHere(source, onProgress) {   // fallback when module work
   return parseObjStream(r.body, +(r.headers.get("content-length") || 0), onProgress);
 }
 function parseObj(source, onProgress) {   // source: File/Blob or URL; resolves to the lib/objstream.js output
-  if (!objWorkerOk) return parseObjHere(source, onProgress);
+  return workerJob({ source }, [], () => parseObjHere(source, onProgress), onProgress);
+}
+// One job on an idle obj worker (a new one when none is idle). here() does the same job on the main thread; it runs
+// instead when module workers cannot start or the worker script does not load (objWorkerOk turns false for good).
+function workerJob(msg, transfer, here, onProgress) {
+  if (!objWorkerOk) return here();
   let w = objIdle.pop();
   if (!w) {
     try { w = new Worker(absUrl("lib/obj-worker.js"), { type: "module" }); w.ready = false; }
-    catch (e) { objWorkerOk = false; return parseObjHere(source, onProgress); }
+    catch (e) { objWorkerOk = false; return here(); }
   }
   const id = ++objJobs;
   return new Promise((resolve, reject) => {
@@ -258,10 +261,10 @@ function parseObj(source, onProgress) {   // source: File/Blob or URL; resolves 
     };
     w.onerror = ev => {
       ev.preventDefault(); settle(); w.terminate();
-      if (!w.ready) { objWorkerOk = false; parseObjHere(source, onProgress).then(resolve, reject); }   // worker script did not load
+      if (!w.ready) { objWorkerOk = false; here().then(resolve, reject); }   // worker script did not load
       else reject(new Error("the OBJ worker stopped" + (ev.message ? ": " + ev.message : "")));
     };
-    w.postMessage({ id, source });
+    w.postMessage({ id, ...msg }, transfer);
   });
 }
 function parseMtl(text) {   // material name -> { kd: [r, g, b] (sRGB), d: opacity, map: map_Kd image path or null }
@@ -316,6 +319,59 @@ function objMesh(r, mtl, maps) {
   });
   const group = new THREE.Group(); group.add(new THREE.Mesh(g, mats.length === 1 ? mats[0] : mats));
   return shade(group);
+}
+// ---------------------------------------------------------------- creased normals
+// Converted GLBs (and some dropped GLB/DAE files) carry positions only. Their normals come from lib/creased-normals.js
+// (the same normals as three's toCreasedNormals at CREASE, in about 1/20 of the time) on an obj worker, one job per
+// geometry through the shared mesh queue, so a 2M-triangle base does not stall the page. loadURDF starts the jobs as
+// meshes arrive and shows the robot once they are done. Geometry that already has normals is left alone.
+const CREASE = Math.PI / 6, creased = new WeakMap();   // geometry without normals -> Promise<geometry with them>
+async function creasedHere(position, index) {
+  const { creasedNormals } = await import(absUrl("lib/creased-normals.js"));
+  return creasedNormals(position, index, CREASE);
+}
+function creasedGeometry(g) {
+  const pos = g.attributes.position, ix = g.index;
+  const read = () => {   // fresh copies: transferring would detach arrays the GLTF loader may share between attributes
+    let p;
+    if (pos.isInterleavedBufferAttribute || pos.normalized || pos.itemSize !== 3 || !(pos.array instanceof Float32Array)) {
+      p = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) { p[3 * i] = pos.getX(i); p[3 * i + 1] = pos.getY(i); p[3 * i + 2] = pos.getZ(i); }
+    } else p = pos.array.slice(0, pos.count * 3);
+    return [p, ix ? new Uint32Array(ix.array.subarray(0, ix.count)) : null];
+  };
+  const [position, index] = read();
+  return workerJob({ type: "normals", position, index, angle: CREASE }, index ? [position.buffer, index.buffer] : [position.buffer],
+    () => creasedHere(...read())).then(r => {
+    const out = new THREE.BufferGeometry();
+    for (const [name, a] of Object.entries(g.attributes)) out.setAttribute(name, gatherAttr(a, r.source));
+    for (const [name, list] of Object.entries(g.morphAttributes)) out.morphAttributes[name] = list.map(a => gatherAttr(a, r.source));
+    out.morphTargetsRelative = g.morphTargetsRelative;
+    out.setAttribute("normal", new THREE.BufferAttribute(r.normal, 3));
+    out.setIndex(new THREE.BufferAttribute(r.index, 1));
+    for (const grp of g.groups) out.addGroup(grp.start, grp.count, grp.materialIndex);
+    out.name = g.name; out.userData = g.userData;
+    return out;
+  });
+}
+function gatherAttr(a, source) {   // a's values for each output vertex, read from its input vertex
+  const arr = a.isInterleavedBufferAttribute ? a.data.array : a.array, n = a.itemSize, out = new arr.constructor(source.length * n);
+  const stride = a.isInterleavedBufferAttribute ? a.data.stride : n;
+  const off = a.isInterleavedBufferAttribute ? a.offset : 0;
+  for (let i = 0; i < source.length; i++) { const s = source[i] * stride + off; for (let c = 0; c < n; c++) out[i * n + c] = arr[s + c]; }
+  return new THREE.BufferAttribute(out, n, a.normalized);
+}
+function addNormals(obj) {   // resolves once every mesh in obj has normals; never rejects
+  const jobs = [];
+  obj.traverse(m => {
+    if (!m.isMesh || m.geometry.attributes.normal || !m.geometry.attributes.position) return;
+    const g = m.geometry;
+    if (!creased.has(g)) creased.set(g, meshQueue.run(() => creasedGeometry(g)).catch(e => {
+      console.warn("creased normals failed, using smooth vertex normals", e); g.computeVertexNormals(); return g;
+    }));
+    jobs.push(creased.get(g).then(ng => { m.geometry = ng; }));
+  });
+  return Promise.all(jobs);
 }
 // ---------------------------------------------------------------- MTL textures
 // map_Kd images are resolved relative to the MTL: among the opened files (findFile) or as a URL next to a hosted MTL.
@@ -438,6 +494,7 @@ async function loadURDF(text, fromFiles, label) {
   loader.parseCollision = fromFiles ? true : LOAD_COLLISION;
   loader.packages = pkg => "package://" + pkg;
   let n = 0, total = 0, parsed = false, finish;
+  const normalJobs = [];
   const allLoaded = new Promise(res => { finish = res; });
   const missing = [], failed = [];
   meshProgress.clear();
@@ -446,6 +503,7 @@ async function loadURDF(text, fromFiles, label) {
     const fin = (obj, err) => {
       n++; meshCount.n = n; meshCount.total = total; meshStatus();
       if (err) { console.warn(err); missing.push(path); if (!/^(missing|could not fetch) /.test(err.message || "")) failed.push(`${path}: ${err.message}`); }
+      if (obj) normalJobs.push(addNormals(obj));
       done(obj || new THREE.Group());
       if (parsed && n === total) finish();
     };
@@ -454,6 +512,8 @@ async function loadURDF(text, fromFiles, label) {
   const r = loader.parse(text);
   parsed = true; if (n === total) finish();
   await allLoaded;
+  if (meshQueue.active + meshQueue.pending) status("Computing normals");
+  await Promise.all(normalJobs);
   if (missing.length) {
     const list = missing.slice(0, 5).join(", ") + (missing.length > 5 ? ", ..." : "");
     let msg = `${missing.length} of ${total} meshes could not be loaded: ${list}.`;
@@ -771,12 +831,12 @@ addEventListener("drop", async e => {
 // ---------------------------------------------------------------- bundled model
 async function loadDefault() {
   try {
-    status("Loading pfc_exp3b");
+    status("Loading pfc_t105_cad_arm");
     const res = await fetch(MODEL_DIR + MODEL_URDF);
     if (!res.ok) throw new Error(`${res.status} for ${MODEL_DIR + MODEL_URDF}`);
     files = null; sensorList = null; cadPose = null;
-    await loadURDF(await res.text(), false, "pfc_exp3b");
-    $("srcnote").textContent = "pfc_exp3b from model/: decimated GLB visuals, one merged collision mesh per link." + (LOAD_COLLISION ? "" : " Collision meshes skipped (?collision=0).");
+    await loadURDF(await res.text(), false, "pfc_t105_cad_arm");
+    $("srcnote").textContent = "pfc_t105_cad_arm from model/: full-detail GLB visuals, one merged collision mesh per link." + (LOAD_COLLISION ? "" : " Collision meshes skipped (?collision=0).");
     try {
       const pr = await fetch(MODEL_DIR + "cad_pose.json");
       if (pr.ok) { const J = await pr.json(); const q = J.q_cad_deg || J;
@@ -785,7 +845,7 @@ async function loadDefault() {
     $("cadpose").hidden = !cadPose || !Object.keys(cadPose).length;
     $("load-default").setAttribute("aria-pressed", "true");
     if (cadPose && Object.keys(cadPose).length) applyCadPose();
-  } catch (e) { console.error(e); status("pfc_exp3b did not load: " + e.message); }
+  } catch (e) { console.error(e); status("pfc_t105_cad_arm did not load: " + e.message); }
 }
 function applyCadPose() { Object.entries(cadPose).forEach(([j, v]) => robot.joints[j] && setJoint(j, v)); }
 $("load-default").addEventListener("click", loadDefault);

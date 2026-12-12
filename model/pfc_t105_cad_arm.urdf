@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<robot name="pfc_exp3b">
+<robot name="pfc_t105_cad_arm">
   <link name="base">
     <inertial>
       <origin xyz="-0.582776 0.340574 -0.101760" rpy="0 0 0" />
@@ -324,19 +324,10 @@
     <limit effort="200.0" velocity="20.0" />
   </joint>
   <link name="arm_base">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 -0 0" />
-      <geometry>
-        <mesh filename="meshes/kr70/arm_base_visual.glb" />
-      </geometry>
-      <material name="arm_base_material">
-        <color rgba="0.3019607843 0.3019607843 0.3019607843 1" />
-      </material>
-    </visual>
     <inertial>
       <origin xyz="-0.000141 0.000003 0.099488" rpy="0 0 0" />
-      <mass value="111.591818" />
-      <inertia ixx="2.770564e+00" ixy="2.681541e-03" ixz="1.480156e-01" iyy="3.905563e+00" iyz="-7.932244e-04" izz="3.651115e+00" />
+      <mass value="111.591462" />
+      <inertia ixx="2.770559e+00" ixy="2.681746e-03" ixz="1.480163e-01" iyy="3.905559e+00" iyz="-7.934736e-04" izz="3.651114e+00" />
     </inertial>
     <visual>
       <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000000 -0.000000000 0.000000000" />
@@ -365,15 +356,6 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="arm_a1_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 -0 0" />
-      <geometry>
-        <mesh filename="meshes/kr70/arm_a1_joint_visual.glb" />
-      </geometry>
-      <material name="arm_a1_joint_material">
-        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
-      </material>
-    </visual>
     <inertial>
       <origin xyz="0.030114 0.008797 -0.511301" rpy="0 0 0" />
       <mass value="211.955257" />
@@ -419,15 +401,6 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="arm_a2_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 -0 0" />
-      <geometry>
-        <mesh filename="meshes/kr70/arm_a2_joint_visual.glb" />
-      </geometry>
-      <material name="arm_a2_joint_material">
-        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
-      </material>
-    </visual>
     <inertial>
       <origin xyz="0.323681 0.000680 -0.003791" rpy="0 0 0" />
       <mass value="110.303888" />
@@ -460,15 +433,6 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="arm_a3_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 -0 0" />
-      <geometry>
-        <mesh filename="meshes/kr70/arm_a3_joint_visual.glb" />
-      </geometry>
-      <material name="arm_a3_joint_material">
-        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
-      </material>
-    </visual>
     <inertial>
       <origin xyz="0.049146 -0.033440 -0.013508" rpy="0 0 0" />
       <mass value="88.269785" />
@@ -501,15 +465,6 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="arm_a4_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 -0 0" />
-      <geometry>
-        <mesh filename="meshes/kr70/arm_a4_joint_visual.glb" />
-      </geometry>
-      <material name="arm_a4_joint_material">
-        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
-      </material>
-    </visual>
     <inertial>
       <origin xyz="0.000676 0.000304 -0.828338" rpy="0 0 0" />
       <mass value="40.142181" />
@@ -542,15 +497,6 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="arm_a5_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 -0 0" />
-      <geometry>
-        <mesh filename="meshes/kr70/arm_a5_joint_visual.glb" />
-      </geometry>
-      <material name="arm_a5_joint_material">
-        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
-      </material>
-    </visual>
     <inertial>
       <origin xyz="0.001124 0.035152 -0.033057" rpy="0 0 0" />
       <mass value="16.335469" />
@@ -583,15 +529,6 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="arm_a6_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 -0 0" />
-      <geometry>
-        <mesh filename="meshes/kr70/arm_a6_joint_visual.glb" />
-      </geometry>
-      <material name="arm_a6_joint_material">
-        <color rgba="0.2039215686 0.8274509804 0.3450980392 1" />
-      </material>
-    </visual>
     <inertial>
       <origin xyz="0.006300 0.005805 -0.174533" rpy="0 0 0" />
       <mass value="3.743249" />
@@ -696,7 +633,7 @@
         <mesh filename="meshes/no_six_dof/ft_root.glb" />
       </geometry>
       <material name="ft_root_material">
-        <color rgba="0.615686 0.811765 0.929412 1" />
+        <color rgba="0.0702 0.0702 0.0744 1" />
       </material>
     </visual>
     <collision>
@@ -738,7 +675,7 @@
         <mesh filename="meshes/eef3_ep1/eef_body.glb" />
       </geometry>
       <material name="eef_body_material">
-        <color rgba="0.301961 0.301961 0.301961 1" />
+        <color rgba="0.0702 0.0702 0.0744 1" />
       </material>
     </visual>
     <visual>
@@ -747,7 +684,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -756,7 +693,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -765,7 +702,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -774,7 +711,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -783,7 +720,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -792,7 +729,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -801,7 +738,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -810,7 +747,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -819,7 +756,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -828,7 +765,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -837,7 +774,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -846,7 +783,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -855,7 +792,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -864,7 +801,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -873,7 +810,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -882,7 +819,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -891,7 +828,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -900,7 +837,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -909,7 +846,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -918,7 +855,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -927,7 +864,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -936,7 +873,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -945,7 +882,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -954,7 +891,7 @@
         <mesh filename="meshes/eef3_ep1/zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_1_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -963,7 +900,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -972,7 +909,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -981,7 +918,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -990,7 +927,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -999,7 +936,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1008,7 +945,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1017,7 +954,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1026,7 +963,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1035,7 +972,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1044,7 +981,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1053,7 +990,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1062,7 +999,7 @@
         <mesh filename="meshes/eef3_ep1/zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_2_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.12549 0.470588 0.188235 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1071,7 +1008,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1080,7 +1017,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1089,7 +1026,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1098,7 +1035,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1107,7 +1044,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1116,7 +1053,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1125,7 +1062,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1134,7 +1071,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1143,7 +1080,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1152,7 +1089,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1161,7 +1098,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1170,7 +1107,7 @@
         <mesh filename="meshes/eef3_ep1/zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_3_schmalz_spb2_40_elastodur__schmalz_spb2_40_elastodur_material">
-        <color rgba="0.235294 0.952941 0.368627 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <collision>
@@ -1262,7 +1199,7 @@
         <mesh filename="meshes/eef3_ep1/eef_shelf.glb" />
       </geometry>
       <material name="eef_shelf_material">
-        <color rgba="0.301961 0.301961 0.301961 1" />
+        <color rgba="0.0702 0.0702 0.0744 1" />
       </material>
     </visual>
     <visual>
@@ -1271,7 +1208,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1280,7 +1217,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1289,7 +1226,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1298,7 +1235,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1307,7 +1244,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1316,7 +1253,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1325,7 +1262,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1334,7 +1271,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1343,7 +1280,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1352,7 +1289,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1361,7 +1298,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1370,7 +1307,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1379,7 +1316,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1388,7 +1325,7 @@
         <mesh filename="meshes/eef3_ep1/zone_4_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_4_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.196078 0.729412 0.294118 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1397,7 +1334,7 @@
         <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_5_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.541176 0.682353 0.839216 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1406,7 +1343,7 @@
         <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_5_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.541176 0.682353 0.839216 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1415,7 +1352,7 @@
         <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_5_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.541176 0.682353 0.839216 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <visual>
@@ -1424,7 +1361,7 @@
         <mesh filename="meshes/eef3_ep1/zone_5_schmalz_spb2_40_elastodur.glb" />
       </geometry>
       <material name="zone_5_schmalz_spb2_40_elastodur_material">
-        <color rgba="0.541176 0.682353 0.839216 1" />
+        <color rgba="0.3391 0.5852 0.4809 1" />
       </material>
     </visual>
     <collision>

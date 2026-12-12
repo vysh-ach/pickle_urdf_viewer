@@ -15,10 +15,12 @@ import trimesh
 
 REPO = Path(__file__).resolve().parents[1]
 MODEL = REPO / "model"
-URDF = MODEL / "pfc_exp3b.urdf"
+URDF = MODEL / "pfc_t105_cad_arm.urdf"
+# CAD export the model is converted from (outside the repo; tests that need it skip without it)
+SOURCE_URDF = Path("/home/vyshnav/Documents/EP2_pfc/pfc_t105_cad_arm/pfc_t105_cad_arm/pfc_t105_cad_arm.urdf")
 
 MAX_FILE_BYTES = 100 * 1024 * 1024  # GitHub hard limit per file
-MAX_MODEL_BYTES = 60 * 1024 * 1024
+MAX_MODEL_BYTES = 100 * 1024 * 1024
 SKIP_DIRS = {".git", "handoffs", "__pycache__", ".pytest_cache", ".ruff_cache", ".venv", "node_modules"}
 
 
@@ -92,6 +94,37 @@ def tree_bytes(root):
 def glb_triangles(path):
     scene = trimesh.load(path, force="scene")
     return sum(len(g.faces) for g in scene.geometry.values() if hasattr(g, "faces"))
+
+
+def obj_triangles(path):
+    """Triangles in an OBJ after fan triangulation (n-gon -> n-2), as tools/convert_urdf.py counts them."""
+    n = 0
+    with open(path, "rb") as f:
+        for line in f:
+            if line.startswith(b"f "):
+                n += len(line.split()) - 3
+    return n
+
+
+def visual_triangle_problems(urdf_path, source_urdf):
+    """Every converted visual GLB keeps all triangles of its source OBJ (no decimation). Visuals are
+    matched by link name and order, since the converter rewrites only the mesh filename."""
+    def visuals(path):
+        return [(link.get("name"), m.get("filename")) for link in parse(path).findall("link")
+                for m in link.findall("visual/geometry/mesh")]
+    out, src = visuals(urdf_path), visuals(source_urdf)
+    if [n for n, _ in out] != [n for n, _ in src]:
+        return ["visual links differ between the converted and the source URDF"]
+    problems, seen = [], set()
+    for (link, glb), (_, obj) in zip(out, src, strict=True):
+        if glb in seen:
+            continue
+        seen.add(glb)
+        want = obj_triangles(Path(source_urdf).parent / obj)
+        got = glb_triangles(Path(urdf_path).parent / glb)
+        if got != want:
+            problems.append(f"{link}: {glb} has {got:,} triangles, {obj} has {want:,}")
+    return problems
 
 
 def cad_pose_problems(urdf_path, pose_path):

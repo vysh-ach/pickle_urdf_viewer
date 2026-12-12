@@ -4,7 +4,7 @@ Opens a WebGL context, so run it only under the GPU lock, from the repo root:
 
     tools/handoff/gpu_lock.sh timeout 600 /home/vyshnav/.venvs/urdf-viewer/bin/python tests/page_gputest.py
 
-Checks, on the bundled pfc_exp3b model:
+Checks, on the bundled pfc_t105_cad_arm model (full detail, base.glb is about 40 MB):
   * the model finishes loading (#load-default gets aria-pressed="true" and window.__viewer.robot is set)
     with every mesh request answered, and no console errors or page errors;
   * the Collision toggle makes collision meshes visible;

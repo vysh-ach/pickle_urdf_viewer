@@ -1,4 +1,6 @@
 {
+ "colours": "render kit materials (sRGB base colours)",
+ "arm_visuals": "CAD KUKA parts (decimated)",
  "inertials": {
   "base": {
    "source": "Onshape metadata (234 instances)",
@@ -84,8 +86,8 @@
   "arm_base": {
    "from_link": "att_base_frame",
    "dill_mass_kg": 111.02,
-   "added_cad_mass_kg": 0.572,
-   "total_mass_kg": 111.592
+   "added_cad_mass_kg": 0.571,
+   "total_mass_kg": 111.591
   },
   "arm_a1_body": {
    "from_link": "att_rotating_column",

@@ -1,4 +1,4 @@
-"""Headless checks of the bundled model/ (pfc_exp3b), plus negative cases on broken tmp copies."""
+"""Headless checks of the bundled model/ (pfc_t105_cad_arm, full detail), plus negative cases on broken tmp copies."""
 
 import json
 import os
@@ -40,7 +40,7 @@ def test_repo_files_under_100mb():
     assert mc.file_size_problems(mc.REPO) == []
 
 
-def test_model_dir_under_60mb():
+def test_model_dir_under_100mb():
     total = mc.tree_bytes(mc.MODEL)
     assert total < mc.MAX_MODEL_BYTES, f"model/ is {total / 1e6:.1f} MB"
 
@@ -57,9 +57,14 @@ def test_glb_loads_with_triangles(glb):
     assert mc.glb_triangles(glb) > 0
 
 
-def test_base_glb_triangle_budget():
+def test_base_glb_keeps_every_source_triangle():
     tris = mc.glb_triangles(mc.MODEL / "meshes" / "base.glb")
-    assert tris < 400_000, f"base.glb has {tris:,} triangles"
+    assert tris == 2_171_491, f"base.glb has {tris:,} triangles, source base.obj has 2,171,491"
+
+
+@pytest.mark.skipif(not mc.SOURCE_URDF.exists(), reason="CAD export not on this machine")
+def test_every_visual_keeps_source_triangles():
+    assert mc.visual_triangle_problems(mc.URDF, mc.SOURCE_URDF) == []
 
 
 def test_cad_pose_joints_within_limits():
@@ -83,7 +88,7 @@ def broken_model(tmp_path):
     """A writable copy of the URDF + JSON files whose meshes/ is a symlink to the real one."""
     d = tmp_path / "model"
     d.mkdir()
-    for f in ("pfc_exp3b.urdf", "cad_pose.json", "sensors.json"):
+    for f in (mc.URDF.name, "cad_pose.json", "sensors.json"):
         shutil.copy(mc.MODEL / f, d / f)
     os.symlink(mc.MODEL / "meshes", d / "meshes")
     return d
@@ -96,13 +101,13 @@ def _edit(path, old, new):
 
 
 def test_unbroken_copy_is_clean(broken_model):
-    urdf = broken_model / "pfc_exp3b.urdf"
+    urdf = broken_model / mc.URDF.name
     assert mc.mesh_path_problems(urdf) == []
     assert mc.collision_problems(urdf) == []
 
 
 def test_detects_missing_mesh(broken_model):
-    urdf = broken_model / "pfc_exp3b.urdf"
+    urdf = broken_model / mc.URDF.name
     _edit(urdf, 'filename="meshes/wheel1_mount.glb"', 'filename="meshes/nope.glb"')
     problems = mc.mesh_path_problems(urdf)
     assert len(problems) == 1 and "nope.glb" in problems[0]
@@ -110,26 +115,26 @@ def test_detects_missing_mesh(broken_model):
 
 @pytest.mark.parametrize("bad", ["package://robot/meshes/base.glb", "/abs/base.glb", "../meshes/base.glb"])
 def test_detects_non_relative_mesh_path(broken_model, bad):
-    urdf = broken_model / "pfc_exp3b.urdf"
+    urdf = broken_model / mc.URDF.name
     _edit(urdf, 'filename="meshes/base.glb"', f'filename="{bad}"')
     assert len(mc.mesh_path_problems(urdf)) == 1
 
 
 def test_detects_second_collision(broken_model):
-    urdf = broken_model / "pfc_exp3b.urdf"
+    urdf = broken_model / mc.URDF.name
     extra = '<collision><geometry><mesh filename="meshes/collision/base.glb" /></geometry></collision>\n  </link>'
     _edit(urdf, "</link>", extra)
     assert any("2 <collision>" in p for p in mc.collision_problems(urdf))
 
 
 def test_detects_collision_pointing_elsewhere(broken_model):
-    urdf = broken_model / "pfc_exp3b.urdf"
+    urdf = broken_model / mc.URDF.name
     _edit(urdf, 'filename="meshes/collision/wheel1_mount.glb"', 'filename="meshes/collision/base.glb"')
     assert any(p.startswith("wheel1_mount:") for p in mc.collision_problems(urdf))
 
 
 def test_detects_extra_root_and_joint_count(broken_model):
-    urdf = broken_model / "pfc_exp3b.urdf"
+    urdf = broken_model / mc.URDF.name
     _edit(urdf, "</robot>", '<link name="orphan" />\n</robot>')
     _edit(urdf, 'type="continuous"', 'type="revolute"')
     robot = mc.parse(urdf)
@@ -143,7 +148,7 @@ def test_detects_cad_pose_out_of_limits(broken_model):
     data["q_cad_deg"]["arm_a2_joint"] = 90.0  # upper limit is 1.047 rad = 60 deg
     data["q_cad_deg"]["no_such_joint"] = 0.0
     pose.write_text(json.dumps(data))
-    problems = mc.cad_pose_problems(broken_model / "pfc_exp3b.urdf", pose)
+    problems = mc.cad_pose_problems(broken_model / mc.URDF.name, pose)
     assert len(problems) == 2
 
 
@@ -153,7 +158,7 @@ def test_detects_bad_sensor(broken_model):
     sensors[0]["parent"] = "no_such_link"
     del sensors[1]["joint_rpy"]
     path.write_text(json.dumps(sensors))
-    problems = mc.sensor_problems(broken_model / "pfc_exp3b.urdf", path)
+    problems = mc.sensor_problems(broken_model / mc.URDF.name, path)
     assert len(problems) == 2
 
 
@@ -173,3 +178,23 @@ def test_detects_glb_without_triangles(tmp_path):
     p = tmp_path / "points.glb"
     trimesh.Scene(trimesh.PointCloud([[0, 0, 0], [1, 0, 0], [0, 1, 0]])).export(p)
     assert mc.glb_triangles(p) == 0
+
+
+def test_detects_decimated_visual(tmp_path):
+    import trimesh
+
+    src, out = tmp_path / "src", tmp_path / "out"
+    (src / "meshes").mkdir(parents=True)
+    (out / "meshes").mkdir(parents=True)
+    # one quad + one triangle = 3 triangles after fan triangulation
+    (src / "meshes" / "a.obj").write_text("v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nf 1 2 3 4\nf 1 2 3\n")
+    urdf = '<robot name="r"><link name="a"><visual><geometry><mesh filename="meshes/a.{}" /></geometry></visual></link></robot>'
+    (src / "r.urdf").write_text(urdf.format("obj"))
+    (out / "r.urdf").write_text(urdf.format("glb"))
+    v = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
+    assert mc.obj_triangles(src / "meshes" / "a.obj") == 3
+    trimesh.Trimesh(v, [[0, 1, 2], [0, 2, 3], [0, 1, 2]], process=False).export(out / "meshes" / "a.glb")
+    assert mc.visual_triangle_problems(out / "r.urdf", src / "r.urdf") == []
+    trimesh.Trimesh(v, [[0, 1, 2]], process=False).export(out / "meshes" / "a.glb")
+    problems = mc.visual_triangle_problems(out / "r.urdf", src / "r.urdf")
+    assert len(problems) == 1 and "1 triangles" in problems[0]

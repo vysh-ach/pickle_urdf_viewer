@@ -1,17 +1,19 @@
 # pickle_urdf_viewer
 
-A static web viewer for the `pfc_exp3b` robot URDF. It is a single `index.html` that uses
+A static web viewer for the `pfc_t105_cad_arm` robot URDF. It is a single `index.html` that uses
 three.js 0.160 and urdf-loader 0.12.3 (plus JSZip 3.10.1), all loaded from jsDelivr. There is
 no build step and no npm install.
 
-The model in `model/` is a converted copy of the CAD export: decimated GLB visual meshes and
-one merged collision mesh per link (about 40 MB in total, every file well under 100 MB).
+The model in `model/` is a converted copy of the CAD export at full detail: GLB visual meshes
+that keep every triangle of the source OBJ files (the base alone is 2,171,491 triangles) and one
+merged collision mesh per link. It is about 75 MB in total; the largest file,
+`model/meshes/base.glb`, is about 40 MB, and every file is under 100 MB.
 
 Live URL (after GitHub Pages is enabled): https://vysh-ach.github.io/pickle_urdf_viewer/
 
 ## Features
 
-- Loads `model/pfc_exp3b.urdf` on start, with collision meshes.
+- Loads `model/pfc_t105_cad_arm.urdf` on start, with collision meshes.
 - Joint sliders, **Demo motion**, **Zero all**, and a **CAD pose** button (the joint angles
   from `model/cad_pose.json`).
 - Link list with per-link visibility.
@@ -54,8 +56,11 @@ Install the dependencies, then run it from the repo root:
 
 ```
 pip install numpy scipy trimesh fast_simplification
-python3 tools/convert_urdf.py /path/to/pfc_exp3b.urdf --out model
+python3 tools/convert_urdf.py /path/to/pfc_t105_cad_arm.urdf --out model --base-tris 100000000 --max-tris 100000000
 ```
+
+The hosted model is built with budgets far above any mesh's triangle count, so nothing is
+decimated. Leave them at the defaults to get a lighter, decimated model instead.
 
 Arguments:
 
@@ -68,7 +73,7 @@ Arguments:
 | `--max-tris` | `60000` | Triangle budget for every other visual mesh. |
 
 The converter writes into `--out` without deleting old files; remove stale meshes by hand if
-link or mesh names change.
+link or mesh names change (or empty `model/` first, as was done when switching models).
 
 ### Why the raw meshes are not in the repo
 
@@ -86,7 +91,7 @@ truth) and re-run the converter when the CAD changes. `.gitignore` excludes `*.o
    branch `main`, folder `/ (root)`, and save.
 3. The site appears at the URL above. `.nojekyll` makes Pages serve the files as-is.
 
-Keep every file under 100 MB (the largest, `model/meshes/base.glb`, is about 6.4 MB).
+Keep every file under 100 MB (the largest, `model/meshes/base.glb`, is about 40 MB).
 
 ## Conventions
 

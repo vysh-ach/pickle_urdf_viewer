@@ -1,4 +1,5 @@
 """Validator-written headless checks for lib/objstream.js, lib/obj-worker.js and the index.html mesh queue (node only)."""
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -46,12 +47,21 @@ def test_queue_and_worker_protocol():
     assert "RESULT PASS" in r.stdout
 
 
+def _model_strings_neutral(html):
+    """Phase 3 (ruling 7) swapped the bundled model: its name (from MODEL_URDF) and the srcnote's
+    detail word may differ between the trees; every other byte of the pinned sections may not."""
+    name = re.search(r'MODEL_URDF = "([^"]+)\.urdf"', html).group(1)
+    html = html.replace(name, "<MODEL>")
+    return re.sub(r"(decimated|full-detail) GLB visuals", "<DETAIL> GLB visuals", html)
+
+
 def test_hosted_glb_path_and_sensors_unchanged_vs_phase1():
     base = Path("/home/vyshnav/pickle_urdf_viewer/index.html")
     if not base.exists():
         pytest.skip("phase-1 index.html not available")
     old = base.read_text(encoding="utf-8")
     new = (ROOT / "index.html").read_text(encoding="utf-8")
+    old, new = _model_strings_neutral(old), _model_strings_neutral(new)
     mark = "// ---------------------------------------------------------------- panels"
     assert old[old.index(mark):] == new[new.index(mark):]   # panels, TF, sensors, user files, bundled model, loop
     pre = "// ---------------------------------------------------------------- scene"
