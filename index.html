@@ -523,7 +523,7 @@ async function loadURDF(text, fromFiles, label) {
   }
   robot = r; scene.add(robot);
   $("robotname").textContent = label || robot.robotName || "robot";
-  applyDisplay(); buildPanels(); fit();
+  applyDisplay(); buildPanels(); applyStartPose(); fit();
   if (!missing.length) status(`${Object.keys(robot.links).length} links · ${Object.keys(robot.joints).length} joints`);
 }
 
@@ -531,7 +531,8 @@ async function loadURDF(text, fromFiles, label) {
 const fmt = v => (Math.abs(v) < 10 ? v.toFixed(3) : v.toFixed(1));
 function buildPanels() {
   const joints = Object.values(robot.joints);
-  const movable = joints.filter(j => j.jointType !== "fixed");
+  const movable = joints.filter(j => j.jointType !== "fixed" && !isMimic(j));
+  const nMimic = joints.filter(j => j.jointType !== "fixed" && isMimic(j)).length;
   const byType = {}; joints.forEach(j => byType[j.jointType] = (byType[j.jointType] || 0) + 1);
   let tris = 0, ctris = 0;
   robot.traverse(o => { if (o.isMesh && o.geometry) { const g = o.geometry, c = (g.index ? g.index.count : g.attributes.position.count) / 3;
@@ -540,7 +541,8 @@ function buildPanels() {
     ...Object.entries(byType), ["Visual triangles", Math.round(tris).toLocaleString()], ["Collision triangles", Math.round(ctris).toLocaleString()]]
     .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   $("jcount").textContent = `${movable.length} movable`;
-  $("fixednote").textContent = movable.length ? `${byType.fixed || 0} fixed joints are not listed.` : "Every joint is fixed.";
+  $("fixednote").textContent = (movable.length ? `${byType.fixed || 0} fixed joints are not listed.` : "Every joint is fixed.")
+    + (nMimic ? (nMimic > 1 ? ` ${nMimic} mimic joints follow the joints they copy and are not listed.` : " 1 mimic joint follows the joint it copies and is not listed.") : "");
   $("joints").innerHTML = movable.map(j => {
     const lim = jointRange(j);
     return `<div class="joint"><span class="n" title="${j.name}">${j.name}<span class="tag">${j.jointType}</span></span>
@@ -555,6 +557,13 @@ function buildPanels() {
     robot.links[c.dataset.l].children.forEach(ch => { if (ch.isURDFVisual || ch.isURDFCollider) ch.userData.hiddenByUser = !c.checked; });
     applyDisplay();
   }));
+}
+// <mimic> joints: urdf-loader drives them from the joint they copy, so the UI must never set them directly
+const isMimic = j => j.type === "URDFMimicJoint" || !!j.mimicJoint;
+// joints that start at their upper limit when a model loads (diverter arms: fully out)
+const START_AT_UPPER = /^diverter_arm_.+_joint$/;
+function applyStartPose() {
+  Object.values(robot.joints).forEach(j => { if (j.jointType !== "fixed" && !isMimic(j) && START_AT_UPPER.test(j.name)) setJoint(j.name, jointRange(j)[1]); });
 }
 function jointRange(j) {
   if (j.jointType === "continuous") return [-Math.PI, Math.PI];
@@ -780,7 +789,7 @@ function fit() {
   $(id).setAttribute("aria-pressed", on(id) ? "false" : "true"); applyDisplay();
 }));
 $("t-fit").addEventListener("click", fit);
-$("zero").addEventListener("click", () => { stopDemo(); Object.values(robot?.joints || {}).forEach(j => { if (j.jointType !== "fixed") setJoint(j.name, 0); }); });
+$("zero").addEventListener("click", () => { stopDemo(); Object.values(robot?.joints || {}).forEach(j => { if (j.jointType !== "fixed" && !isMimic(j)) setJoint(j.name, 0); }); });
 function stopDemo() { demo = false; $("demo").setAttribute("aria-pressed", "false"); }
 $("demo").addEventListener("click", () => { demo = !demo; t0 = performance.now(); $("demo").setAttribute("aria-pressed", String(demo)); });
 
@@ -847,7 +856,7 @@ async function loadDefault() {
     if (cadPose && Object.keys(cadPose).length) applyCadPose();
   } catch (e) { console.error(e); status("pfc_t105_cad_arm did not load: " + e.message); }
 }
-function applyCadPose() { Object.entries(cadPose).forEach(([j, v]) => robot.joints[j] && setJoint(j, v)); }
+function applyCadPose() { Object.entries(cadPose).forEach(([j, v]) => robot.joints[j] && !isMimic(robot.joints[j]) && setJoint(j, v)); }
 $("load-default").addEventListener("click", loadDefault);
 $("cadpose").addEventListener("click", () => { stopDemo(); if (cadPose) applyCadPose(); });
 loadDefault();
@@ -858,7 +867,7 @@ renderer.setAnimationLoop(now => {
   if (demo && robot) {
     const t = (now - t0) / 1000;
     Object.values(robot.joints).forEach((j, i) => {
-      if (j.jointType === "fixed") return;
+      if (j.jointType === "fixed" || isMimic(j)) return;
       const [lo, hi] = jointRange(j);
       const v = j.jointType === "continuous" && /drive/.test(j.name) ? (t * 1.5) % (2 * Math.PI) - Math.PI
               : (lo + hi) / 2 + (hi - lo) / 2 * 0.6 * Math.sin(t * (reduce ? 0.3 : 0.8) + i * 0.7);
